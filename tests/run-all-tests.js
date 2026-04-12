@@ -22,6 +22,11 @@ const testSuites = [
     name: 'Parser Integration Tests',
     file: 'parser-integration.test.js',
     description: 'Tests for parser with normalized expressions'
+  },
+  {
+    name: 'Anarchy Dice Tests',
+    file: 'anarchy-dice.test.js',
+    description: 'Tests for Anarchy RPG risk dice engine (parser and roller)'
   }
 ];
 

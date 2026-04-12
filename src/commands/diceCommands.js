@@ -563,18 +563,18 @@ export async function cmd_roll_help(interaction) {
       {
         name: '🔥 Anarchy Risk Dice (/an)',
         value: `**Syntax:** \`/an dice:[X]r [Y]d [+/- rrN] [a/d/n]\`
-• \`Xr\` = risk dice (2 succes par hit, mais fumble sur les 1)
-• \`Yd\` = des normaux (1 succes par hit, pas de fumble)
-• \`rrN\` = reduction de risque (annule N fois "1", N=1-3)
-• \`a/d/n\` = difficulte : avantage 4+, desavantage 6+, normal 5+ (defaut)
+• \`Xr\` = risk dice (2 successes per hit, fumble on 1s)
+• \`Yd\` = normal dice (1 success per hit, no fumble)
+• \`rrN\` = risk reduction (cancels N ones, N=1-3)
+• \`a/d/n\` = difficulty: advantage 4+, disadvantage 6+, normal 5+ (default)
 
-\`/an dice:5r 3d + rr2\` - 5 risque + 3 normaux, RR2, normal
-\`/an dice:5r 3d + rr2 a\` - idem avec avantage (4+)
-\`/an dice:3r d\` - 3 risque, desavantage (6+)
-\`/an dice:8d\` - 8 des normaux (pas de fumble possible)
-\`/an dice:4r rr1\` - 4 risque avec reduction de risque 1
+\`/an dice:5r 3d + rr2\` - 5 risk + 3 normal, RR2, normal difficulty
+\`/an dice:5r 3d + rr2 a\` - same with advantage (4+)
+\`/an dice:3r d\` - 3 risk, disadvantage (6+)
+\`/an dice:8d\` - 8 normal dice (no fumble possible)
+\`/an dice:4r rr1\` - 4 risk with risk reduction 1
 
-**Fumble :** 1x⚠️=mineur, 2x⚠️=critique, 3x⚠️=DESASTRE (echec auto)`,
+**Complications:** 1x⚠️=minor, 2x⚠️=critical, 3x⚠️=DISASTER (automatic failure)`,
         inline: false
       },
       {

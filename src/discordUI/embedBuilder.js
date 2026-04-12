@@ -351,9 +351,9 @@ const DIFFICULTY_LABELS = {
  */
 const FUMBLE_LABELS = {
   none: '',
-  minor: 'Complication mineure',
-  critical: 'Complication critique',
-  disaster: 'DESASTRE'
+  minor: 'Complication (minor)',
+  critical: 'Complication (critical)',
+  disaster: 'DISASTER'
 };
 
 /**
@@ -401,78 +401,78 @@ export function createAnarchyEmbed(result, inputExpression) {
 
   const fields = [];
 
-  // Risk Dice field
-  if (result.riskDice.length > 0) {
-    const diceDisplay = result.riskDice
-      .map(v => formatAnarchyDie(v, result.threshold, true))
-      .join('  ');
+   // Risk Dice field
+   if (result.riskDice.length > 0) {
+     const diceDisplay = result.riskDice
+       .map(v => formatAnarchyDie(v, result.threshold, true))
+       .join('  ');
 
-    const hitsLabel = result.riskSuccessCount === 1 ? 'hit' : 'hits';
-    const successTotal = result.riskSuccessCount * 2;
-    const successLabel = successTotal === 1 ? 'succes' : 'succes';
+     const hitsLabel = result.riskSuccessCount === 1 ? 'hit' : 'hits';
+     const successTotal = result.riskSuccessCount * 2;
+     const successLabel = successTotal === 1 ? 'success' : 'successes';
 
-    fields.push({
-      name: `__Des de Risque__ (${result.riskDice.length}d6)`,
-      value: `${diceDisplay}\n${result.riskSuccessCount} ${hitsLabel} → ${successTotal} ${successLabel}`,
-      inline: false
-    });
-  }
+     fields.push({
+       name: `__Risk Dice__ (${result.riskDice.length}d6)`,
+       value: `${diceDisplay}\n${result.riskSuccessCount} ${hitsLabel} → ${successTotal} ${successLabel}`,
+       inline: false
+     });
+   }
 
-  // Normal Dice field
-  if (result.normalDice.length > 0) {
-    const diceDisplay = result.normalDice
-      .map(v => formatAnarchyDie(v, result.threshold, false))
-      .join('  ');
+   // Normal Dice field
+   if (result.normalDice.length > 0) {
+     const diceDisplay = result.normalDice
+       .map(v => formatAnarchyDie(v, result.threshold, false))
+       .join('  ');
 
-    const hitsLabel = result.normalSuccessCount === 1 ? 'hit' : 'hits';
-    const successLabel = result.normalSuccessCount === 1 ? 'succes' : 'succes';
+     const hitsLabel = result.normalSuccessCount === 1 ? 'hit' : 'hits';
+     const successLabel = result.normalSuccessCount === 1 ? 'success' : 'successes';
 
-    fields.push({
-      name: `__Des normaux__ (${result.normalDice.length}d6)`,
-      value: `${diceDisplay}\n${result.normalSuccessCount} ${hitsLabel} → ${result.normalSuccessCount} ${successLabel}`,
-      inline: false
-    });
-  }
+     fields.push({
+       name: `__Normal Dice__ (${result.normalDice.length}d6)`,
+       value: `${diceDisplay}\n${result.normalSuccessCount} ${hitsLabel} → ${result.normalSuccessCount} ${successLabel}`,
+       inline: false
+     });
+   }
 
-  // Fumble Assessment field (only if risk dice produced 1s)
-  if (result.rawFumbleCount > 0) {
-    let fumbleText = `${result.rawFumbleCount}x ~~**1**~~ sur des de risque`;
+   // Fumble Assessment field (only if risk dice produced 1s)
+   if (result.rawFumbleCount > 0) {
+     let fumbleText = `${result.rawFumbleCount}x ~~**1**~~ on risk dice`;
 
-    if (result.riskReduction > 0) {
-      fumbleText += `\nReduction de Risque : -${result.riskReduction} (RR${result.riskReduction})`;
-      fumbleText += `\nFumbles restants : ${result.mitigatedFumbleCount}`;
-    }
+     if (result.riskReduction > 0) {
+       fumbleText += `\nRisk Reduction: -${result.riskReduction} (RR${result.riskReduction})`;
+       fumbleText += `\nRemaining Fumbles: ${result.mitigatedFumbleCount}`;
+     }
 
-    const fumbleLabel = FUMBLE_LABELS[result.fumbleLevel];
-    if (fumbleLabel) {
-      fumbleText += `\n→ **${fumbleLabel}**`;
-    } else {
-      fumbleText += `\n→ Risque maitrise`;
-    }
+     const fumbleLabel = FUMBLE_LABELS[result.fumbleLevel];
+     if (fumbleLabel) {
+       fumbleText += `\n→ **${fumbleLabel}**`;
+     } else {
+       fumbleText += `\n→ Risk Mastered`;
+     }
 
-    fields.push({
-      name: '__Evaluation de Fumble__',
-      value: fumbleText,
-      inline: false
-    });
-  }
+     fields.push({
+       name: '__Complications__',
+       value: fumbleText,
+       inline: false
+     });
+   }
 
-  // Result field
-  let resultText;
-  if (result.isDisaster) {
-    resultText = `**${FUMBLE_LABELS.disaster} — Echec automatique**`;
-  } else if (result.fumbleLevel === 'minor' || result.fumbleLevel === 'critical') {
-    const fumbleLabel = FUMBLE_LABELS[result.fumbleLevel];
-    resultText = `**${fumbleLabel}** + ${result.successes} succes (${difficultyLabel})`;
-  } else {
-    resultText = `**${result.successes} succes** (${difficultyLabel})`;
-  }
+   // Result field
+   let resultText;
+   if (result.isDisaster) {
+     resultText = `**${FUMBLE_LABELS.disaster} — Automatic Failure**`;
+   } else if (result.fumbleLevel === 'minor' || result.fumbleLevel === 'critical') {
+     const fumbleLabel = FUMBLE_LABELS[result.fumbleLevel];
+     resultText = `**${fumbleLabel}** + ${result.successes} ${result.successes === 1 ? 'success' : 'successes'} (${difficultyLabel})`;
+   } else {
+     resultText = `**${result.successes} ${result.successes === 1 ? 'success' : 'successes'}** (${difficultyLabel})`;
+   }
 
-  fields.push({
-    name: '__Resultat__',
-    value: resultText,
-    inline: false
-  });
+   fields.push({
+     name: '__Result__',
+     value: resultText,
+     inline: false
+   });
 
   embed.addFields(...fields);
   return applyDiceIcon(embed);

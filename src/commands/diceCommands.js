@@ -561,6 +561,23 @@ export async function cmd_roll_help(interaction) {
         inline: false
       },
       {
+        name: '🔥 Anarchy Risk Dice (/an)',
+        value: `**Syntax:** \`/an dice:[X]r [Y]d [+/- rrN] [a/d/n]\`
+• \`Xr\` = risk dice (2 succes par hit, mais fumble sur les 1)
+• \`Yd\` = des normaux (1 succes par hit, pas de fumble)
+• \`rrN\` = reduction de risque (annule N fois "1", N=1-3)
+• \`a/d/n\` = difficulte : avantage 4+, desavantage 6+, normal 5+ (defaut)
+
+\`/an dice:5r 3d + rr2\` - 5 risque + 3 normaux, RR2, normal
+\`/an dice:5r 3d + rr2 a\` - idem avec avantage (4+)
+\`/an dice:3r d\` - 3 risque, desavantage (6+)
+\`/an dice:8d\` - 8 des normaux (pas de fumble possible)
+\`/an dice:4r rr1\` - 4 risque avec reduction de risque 1
+
+**Fumble :** 1x⚠️=mineur, 2x⚠️=critique, 3x⚠️=DESASTRE (echec auto)`,
+        inline: false
+      },
+      {
         name: '⚔️ Initiative System',
         value: `\`/fight start\` - Start combat
 \`/initiative deal characters:Alice,Bob\` - Deal cards

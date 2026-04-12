@@ -325,6 +325,159 @@ function createR2ResultEmbed(expression, result) {
   return applyDiceIcon(embed);
 }
 
+//**************************************************
+// Anarchy embed functions
+//**************************************************
+
+/**
+ * Color constants for Anarchy embeds
+ */
+const ANARCHY_COLOR_DISASTER = 0xFF0000;  // Red
+const ANARCHY_COLOR_FUMBLE = 0xFF8C00;    // Orange
+const ANARCHY_COLOR_SUCCESS = 0x00CC00;   // Green
+const ANARCHY_COLOR_ZERO = 0x3498DB;      // Blue
+
+/**
+ * Difficulty display labels
+ */
+const DIFFICULTY_LABELS = {
+  advantage: 'Advantage 4+',
+  normal: 'Normal 5+',
+  disadvantage: 'Disadvantage 6+'
+};
+
+/**
+ * Fumble level display labels
+ */
+const FUMBLE_LABELS = {
+  none: '',
+  minor: 'Complication mineure',
+  critical: 'Complication critique',
+  disaster: 'DESASTRE'
+};
+
+/**
+ * Format a single die value for Anarchy display
+ * @param {number} value - Die face value
+ * @param {number} threshold - Success threshold
+ * @param {boolean} isRisk - Whether this is a risk die
+ * @returns {string} Formatted die string
+ */
+function formatAnarchyDie(value, threshold, isRisk) {
+  if (isRisk && value === 1) {
+    return `~~**1**~~`;  // Strikethrough bold for fumble 1s
+  }
+  if (value >= threshold) {
+    return `**${value}**`;  // Bold for successes
+  }
+  return `${value}`;
+}
+
+/**
+ * Create a Discord embed for an Anarchy roll result
+ * @param {Object} result - Result from rollAnarchyPool()
+ * @param {string} inputExpression - Original user input string
+ * @returns {EmbedBuilder}
+ */
+export function createAnarchyEmbed(result, inputExpression) {
+  const difficultyLabel = DIFFICULTY_LABELS[result.difficulty] || `${result.difficulty} ${result.threshold}+`;
+
+  // Determine embed color
+  let color;
+  if (result.isDisaster) {
+    color = ANARCHY_COLOR_DISASTER;
+  } else if (result.fumbleLevel === 'minor' || result.fumbleLevel === 'critical') {
+    color = ANARCHY_COLOR_FUMBLE;
+  } else if (result.successes > 0) {
+    color = ANARCHY_COLOR_SUCCESS;
+  } else {
+    color = ANARCHY_COLOR_ZERO;
+  }
+
+  const embed = new EmbedBuilder()
+    .setColor(color)
+    .setTitle(`Anarchy Roll (${difficultyLabel})`)
+    .setDescription(`\`${inputExpression}\``);
+
+  const fields = [];
+
+  // Risk Dice field
+  if (result.riskDice.length > 0) {
+    const diceDisplay = result.riskDice
+      .map(v => formatAnarchyDie(v, result.threshold, true))
+      .join('  ');
+
+    const hitsLabel = result.riskSuccessCount === 1 ? 'hit' : 'hits';
+    const successTotal = result.riskSuccessCount * 2;
+    const successLabel = successTotal === 1 ? 'succes' : 'succes';
+
+    fields.push({
+      name: `__Des de Risque__ (${result.riskDice.length}d6)`,
+      value: `${diceDisplay}\n${result.riskSuccessCount} ${hitsLabel} → ${successTotal} ${successLabel}`,
+      inline: false
+    });
+  }
+
+  // Normal Dice field
+  if (result.normalDice.length > 0) {
+    const diceDisplay = result.normalDice
+      .map(v => formatAnarchyDie(v, result.threshold, false))
+      .join('  ');
+
+    const hitsLabel = result.normalSuccessCount === 1 ? 'hit' : 'hits';
+    const successLabel = result.normalSuccessCount === 1 ? 'succes' : 'succes';
+
+    fields.push({
+      name: `__Des normaux__ (${result.normalDice.length}d6)`,
+      value: `${diceDisplay}\n${result.normalSuccessCount} ${hitsLabel} → ${result.normalSuccessCount} ${successLabel}`,
+      inline: false
+    });
+  }
+
+  // Fumble Assessment field (only if risk dice produced 1s)
+  if (result.rawFumbleCount > 0) {
+    let fumbleText = `${result.rawFumbleCount}x ~~**1**~~ sur des de risque`;
+
+    if (result.riskReduction > 0) {
+      fumbleText += `\nReduction de Risque : -${result.riskReduction} (RR${result.riskReduction})`;
+      fumbleText += `\nFumbles restants : ${result.mitigatedFumbleCount}`;
+    }
+
+    const fumbleLabel = FUMBLE_LABELS[result.fumbleLevel];
+    if (fumbleLabel) {
+      fumbleText += `\n→ **${fumbleLabel}**`;
+    } else {
+      fumbleText += `\n→ Risque maitrise`;
+    }
+
+    fields.push({
+      name: '__Evaluation de Fumble__',
+      value: fumbleText,
+      inline: false
+    });
+  }
+
+  // Result field
+  let resultText;
+  if (result.isDisaster) {
+    resultText = `**${FUMBLE_LABELS.disaster} — Echec automatique**`;
+  } else if (result.fumbleLevel === 'minor' || result.fumbleLevel === 'critical') {
+    const fumbleLabel = FUMBLE_LABELS[result.fumbleLevel];
+    resultText = `**${fumbleLabel}** + ${result.successes} succes (${difficultyLabel})`;
+  } else {
+    resultText = `**${result.successes} succes** (${difficultyLabel})`;
+  }
+
+  fields.push({
+    name: '__Resultat__',
+    value: resultText,
+    inline: false
+  });
+
+  embed.addFields(...fields);
+  return applyDiceIcon(embed);
+}
+
 /**
  * Create error embed
  * @param {string} message - Error message

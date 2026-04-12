@@ -6,11 +6,13 @@ import { MessageFlags } from 'discord.js';
 import { rollWithWildDie, calculateRaises, createWildResultFromR2 } from '../dice/savageWorldsDice.js';
 import { evaluateExpression } from '../r2Evaluator.js';
 import { InitiativeTracker } from '../dice/initiativeSystem.js';
+import { parseAnarchyInput, rollAnarchyPool } from '../dice/anarchyDice.js';
 import {
   createWildDieEmbed,
   createErrorEmbed,
   createCombinedRollEmbed,
-  createEmbedForResult
+  createEmbedForResult,
+  createAnarchyEmbed
 } from '../discordUI/embedBuilder.js';
 
 //**************************************************
@@ -297,6 +299,29 @@ export async function cmd_wild(interaction) {
 
     const expression = `d${traitDie}${modifier !== 0 ? (modifier > 0 ? '+' : '') + modifier : ''}`;
     const embed = createWildDieEmbed(expression, result, targetNumber, raiseInterval);
+
+    await interaction.reply({ embeds: [embed] });
+  } catch (error) {
+    const embed = createErrorEmbed(error.message);
+    await interaction.reply({ embeds: [embed], flags: [MessageFlags.Ephemeral] });
+  }
+}
+
+//**************************************************
+// Anarchy
+//**************************************************
+
+/**
+ * Anarchy dice roll command
+ * Syntax: /an dice:[X]r [Y]d [+/- rrN] [a/d/n]
+ */
+export async function cmd_an(interaction) {
+  const expression = interaction.options.getString('dice');
+
+  try {
+    const config = parseAnarchyInput(expression);
+    const result = rollAnarchyPool(config);
+    const embed = createAnarchyEmbed(result, expression);
 
     await interaction.reply({ embeds: [embed] });
   } catch (error) {

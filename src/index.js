@@ -5,6 +5,7 @@ import {
   cmd_roll,
   cmd_roll_help,
   cmd_wild,
+  cmd_an,
   cmd_fight_start,
   cmd_fight_end,
   cmd_initiative_deal,
@@ -62,6 +63,16 @@ const commands = [
         .setName('raise')
         .setDescription('Points needed per raise (default 4)')
         .setRequired(false)),
+
+  // Anarchy dice
+  new SlashCommandBuilder()
+    .setName('an')
+    .setDescription('Anarchy risk dice roll (e.g., 5r 3d + rr2 a)')
+    .addStringOption(option =>
+      option
+        .setName('dice')
+        .setDescription('Anarchy dice expression (e.g., 5r 3d + rr2 a)')
+        .setRequired(true)),
 
   // Fight management
   new SlashCommandBuilder()
@@ -127,8 +138,8 @@ client.once(Events.ClientReady, async (readyClient) => {
   // Register slash commands for all guilds
   for (const guild of client.guilds.cache.values()) {
     try {
-      await guild.commands.set(commands.map(cmd => cmd.toJSON()));
-      console.log(`✅ Registered commands for guild ${guild.name}`);
+      const registered = await guild.commands.set(commands.map(cmd => cmd.toJSON()));
+      console.log(`✅ Registered ${registered.size} commands for guild ${guild.name}: ${registered.map(c => '/' + c.name).join(', ')}`);
     } catch (error) {
       console.error(`❌ Error registering commands for guild ${guild.name}:`, error.message);
       // Continue with other guilds even if one fails
@@ -148,6 +159,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
       await cmd_roll(interaction);
     } else if (commandName === 'wild') {
       await cmd_wild(interaction);
+    } else if (commandName === 'an') {
+      await cmd_an(interaction);
     }
 
     // Fight management

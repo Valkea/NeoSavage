@@ -6,7 +6,6 @@ import { MessageFlags } from 'discord.js';
 import { rollWithWildDie, calculateRaises, createWildResultFromR2 } from '../dice/savageWorldsDice.js';
 import { evaluateExpression } from '../r2Evaluator.js';
 import { InitiativeTracker } from '../dice/initiativeSystem.js';
-import { parseAnarchyInput, rollAnarchyPool } from '../dice/anarchyDice.js';
 import {
   createWildDieEmbed,
   createErrorEmbed,
@@ -314,16 +313,65 @@ export async function cmd_wild(interaction) {
 /**
  * Anarchy dice roll command
  * Syntax: /an dice:[X]r [Y]d [+/- rrN] [a/d/n]
+ * Multiplier: /an dice:Nx [X]r [Y]d ...
  */
 export async function cmd_an(interaction) {
   const expression = interaction.options.getString('dice');
 
   try {
-    const config = parseAnarchyInput(expression);
-    const result = rollAnarchyPool(config);
-    const embed = createAnarchyEmbed(result, expression);
-
-    await interaction.reply({ embeds: [embed] });
+    // Check for split flags anywhere in the expression: /split, /s
+    const splitPattern = /\/\s*(split|s)\s*/i;
+    const hasSplitFlag = splitPattern.test(expression);
+    const cleanExpression = expression.replace(splitPattern, '').trim();
+    
+    // Add an: prefix for ANTLR4 grammar disambiguation
+    const antlr4Expr = 'an:' + cleanExpression;
+    
+    // Use ANTLR4 parser (via evaluateExpression)
+    const result = evaluateExpression(antlr4Expr);
+    
+    // Check if result is MultipleRollsResult (multiplier was used) or single AnarchyRollResult
+    let results = [];
+    
+    if (result.rollType === 'multiple') {
+      // Multiplier was used (Nx), result.rolls contains array of results
+      results = result.rolls;
+    } else {
+      // Single roll
+      results = [result];
+    }
+    
+    // Validate we have Anarchy results
+    if (results.length === 0 || results[0].rollType !== 'anarchy') {
+      throw new Error('Invalid Anarchy expression');
+    }
+    
+    // Discord limit is 10 embeds per message
+    if (results.length > 10) {
+      throw new Error('Maximum 10 rolls per command. Use a smaller multiplier (e.g., 5x).');
+    }
+    
+    // Create embeds
+    const embeds = results.map((r, index) => {
+      // Create expression string with iteration info
+      const iterationInfo = results.length > 1 
+        ? ` (#${index + 1}/${results.length})`
+        : '';
+      return createAnarchyEmbed(r, cleanExpression + iterationInfo);
+    });
+    
+    // Send based on split flag
+    if (hasSplitFlag) {
+      // Split mode: separate messages
+      await interaction.reply({ embeds: [embeds[0]] });
+      for (let i = 1; i < embeds.length; i++) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        await interaction.followUp({ embeds: [embeds[i]] });
+      }
+    } else {
+      // Combined mode: single message with all embeds
+      await interaction.reply({ embeds: embeds });
+    }
   } catch (error) {
     const embed = createErrorEmbed(error.message);
     await interaction.reply({ embeds: [embed], flags: [MessageFlags.Ephemeral] });
@@ -562,17 +610,26 @@ export async function cmd_roll_help(interaction) {
       },
       {
         name: '🔥 Anarchy Risk Dice (/an)',
-        value: `**Syntax:** \`/an dice:[X]r [Y]d [+/- rrN] [a/d/n]\`
+        value: `**Syntax:** \`/an dice:[Nx] [X]r [Y]d [+/- rrN] [a/d/n]\`
+• \`Nx\` = repeat N times (e.g., \`3x\` = roll 3 times)
 • \`Xr\` = risk dice (2 successes per hit, fumble on 1s)
 • \`Yd\` = normal dice (1 success per hit, no fumble)
 • \`rrN\` = risk reduction (cancels N ones, N=1-3)
 • \`a/d/n\` = difficulty: advantage 4+, disadvantage 6+, normal 5+ (default)
 
+**Examples:**
 \`/an dice:5r 3d + rr2\` - 5 risk + 3 normal, RR2, normal difficulty
 \`/an dice:5r 3d + rr2 a\` - same with advantage (4+)
 \`/an dice:3r d\` - 3 risk, disadvantage (6+)
 \`/an dice:8d\` - 8 normal dice (no fumble possible)
 \`/an dice:4r rr1\` - 4 risk with risk reduction 1
+
+**Multiplier:**
+\`/an dice:3x 5r 3d\` - Roll the pool 3 times
+\`/an dice:3x 5r 3d /split\` - 3 separate messages
+\`/an dice:2x 4r 2d + rr1 a /s\` - 2 rolls, split mode
+
+**Split:** Use \`/split\` or \`/s\` flag for separate messages
 
 **Complications:** 1x⚠️=minor, 2x⚠️=critical, 3x⚠️=DISASTER (automatic failure)`,
         inline: false

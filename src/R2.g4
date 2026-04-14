@@ -9,7 +9,10 @@ commandElement
     ;
 
 statement
-    :   e=expression                                    # RollOnceStmt
+    :   ('an:'|'AN:') n=term ('x'|'X') e=anarchyRoll    # AnarchyRollTimesStmt
+    |   ('an:'|'AN:') e=anarchyRoll                     # AnarchyRollStmt
+    |   n=term ('x'|'X') e=anarchyRoll                  # AnarchyRollTimesStmt
+    |   e=expression                                    # RollOnceStmt
     |   n=term ('x'|'X') e=expression                   # RollTimesStmt
     |   n=term ('x'|'X') '[' batchElement* ']'          # RollBatchTimesStmt
     |   // Hack to support short-hand repetition for Savage Worlds extras roll:
@@ -43,6 +46,10 @@ expression
     |   t=term                                          # TermExpr
     ;
 
+// ================================================
+// Generic Dice Roll System
+// ================================================
+
 genericRoll
     :   (t1=term)? ('d'|'D') (t2=dieFacetsTerm) (excl='!')? genericRollSuffix?
     ;
@@ -54,29 +61,6 @@ genericRollSuffix
     |   sop=('s'|'S') sn=term (fop=('f'|'F') fn=term)?  # SuccessOrFailSuffix1
     |   fop=('f'|'F') fn=term sop=('s'|'S') sn=term     # SuccessOrFailSuffix2
     |   targetNumberAndRaiseStep                        # TargetNumberAndRaiseStepSuffix
-    ;
-
-savageWorldsRoll
-    :   (t1=term)? ('s'|'S') t2=term (('w'|'W') t3=term)?
-        targetNumberAndRaiseStep?
-    ;
-
-savageWorldsExtrasRoll
-    :   ('e'|'E') t1=term targetNumberAndRaiseStep?
-    ;
-
-swordWorldPowerRoll
-    :   ('p'|'P') tp=term swordWorldPowerRollModifier*
-    ;
-
-swordWorldPowerRollModifier
-    :   ('c'|'C') tc=term               # SwordWorldCriticalModifier
-    |   ('f'|'F') tf=term               # SwordWorldAutoFailModifier
-    |   dop=('h'|'H')                   # SwordWorldHumanSwordGraceModifier
-    |   '['
-        ((td=term)? dop=('d'|'D'))?
-        (mop=('+'|'-') tm=term)?
-        ']'                             # SwordWorldRollModifier
     ;
 
 targetNumberAndRaiseStep
@@ -101,6 +85,66 @@ carcosaRoll
 wegD6Roll
     :   (t=term) ('w'|'W')
     ;
+
+// ================================================
+// Savage Worlds System
+// ================================================
+
+savageWorldsRoll
+    :   (t1=term)? ('s'|'S') t2=term (('w'|'W') t3=term)?
+        targetNumberAndRaiseStep?
+    ;
+
+savageWorldsExtrasRoll
+    :   ('e'|'E') t1=term targetNumberAndRaiseStep?
+    ;
+
+swordWorldPowerRoll
+    :   ('p'|'P') tp=term swordWorldPowerRollModifier*
+    ;
+
+swordWorldPowerRollModifier
+    :   ('c'|'C') tc=term               # SwordWorldCriticalModifier
+    |   ('f'|'F') tf=term               # SwordWorldAutoFailModifier
+    |   dop=('h'|'H')                   # SwordWorldHumanSwordGraceModifier
+    |   '['
+        ((td=term)? dop=('d'|'D'))?
+        (mop=('+'|'-') tm=term)?
+        ']'                             # SwordWorldRollModifier
+    ;
+
+// ================================================
+// Anarchy RPG Dice System
+// Syntax: [Nx] [X]r [Y]d [+/-rrN] [a/d/n]
+// ================================================
+
+anarchyRoll
+    :   riskDice=anRiskDice normalDice=anNormalDice? riskReduction=anRiskReduction? difficulty=anDifficulty?
+    ;
+
+anMultiplier
+    :   term ('x'|'X')
+    ;
+
+anRiskDice
+    :   term 'r'
+    ;
+
+anNormalDice
+    :   term 'd'
+    ;
+
+anRiskReduction
+    :   ('+'|'-')? 'rr' term
+    ;
+
+anDifficulty
+    :   'a' | 'd' | 'n'
+    ;
+
+// ================================================
+// Common Rules
+// ================================================
 
 term
     :   i=INT                                       # IntTerm

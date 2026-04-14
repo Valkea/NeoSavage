@@ -16,6 +16,7 @@ import R2Parser from './parser/R2Parser.js';
 import R2Visitor from './parser/R2Visitor.js';
 // Import dice rolling utilities from shared module
 import { rollDie, rollAcingDie } from './dice/regularDice.js';
+import { rollAnarchyPool } from './dice/anarchyDice.js';
 
 /**
  * Base class for all roll results
@@ -69,6 +70,28 @@ export class MultipleRollsResult extends RollResult {
     super(value);
     this.rollType = 'multiple';
     this.rolls = rolls;             // Array of SavageWildRollResult or GenericRollResult
+  }
+}
+
+/**
+ * Anarchy roll result
+ */
+export class AnarchyRollResult extends RollResult {
+  constructor(result) {
+    super(result.successes);
+    this.rollType = 'anarchy';
+    this.riskDice = result.riskDice;
+    this.normalDice = result.normalDice;
+    this.difficulty = result.difficulty;
+    this.threshold = result.threshold;
+    this.rawFumbleCount = result.rawFumbleCount;
+    this.riskReduction = result.riskReduction;
+    this.mitigatedFumbleCount = result.mitigatedFumbleCount;
+    this.fumbleLevel = result.fumbleLevel;
+    this.isDisaster = result.isDisaster;
+    this.successes = result.successes;
+    this.riskSuccessCount = result.riskSuccessCount;
+    this.normalSuccessCount = result.normalSuccessCount;
   }
 }
 
@@ -136,6 +159,32 @@ class R2EvaluatorVisitor extends R2Visitor {
   // Roll once statement: just evaluate the expression
   visitRollOnceStmt(ctx) {
     return this.visit(ctx.e);
+  }
+
+  // Anarchy statement: an:<expression>
+  visitAnarchyRollStmt(ctx) {
+    return this.visit(ctx.e);
+  }
+
+  // Anarchy roll times: Nx<anarchyRoll>
+  visitAnarchyRollTimesStmt(ctx) {
+    const times = parseInt(ctx.n.getText());
+    
+    // Validate multiplier range
+    if (times < 1 || times > 10) {
+      throw new Error('Multiplier must be between 1 and 10.');
+    }
+    
+    const rolls = [];
+
+    for (let i = 0; i < times; i++) {
+      const result = this.visit(ctx.e);
+      rolls.push(result);
+    }
+
+    const total = rolls.reduce((sum, r) => sum + r.value, 0);
+
+    return new MultipleRollsResult(total, rolls);
   }
 
   // Roll multiple times statement: Nx[expression]
@@ -259,6 +308,76 @@ class R2EvaluatorVisitor extends R2Visitor {
   visitExpression(ctx) {
     // Dispatch to specific expression type
     return this.visit(ctx);
+  }
+
+  // Anarchy Roll: [X]r [Y]d [+/-rrN] [a/d/n]
+  visitAnarchyRoll(ctx) {
+    // rollAnarchyPool is imported at top of file
+    
+    // Extract values directly from ANTLR4 parse tree (no custom parser needed)
+    let riskCount = 0;
+    let normalCount = 0;
+    let riskReduction = 0;
+    let difficulty = 'normal';
+    let threshold = 5;
+    
+    // Risk dice: Xr
+    if (ctx.riskDice) {
+      riskCount = parseInt(ctx.riskDice.getText(), 10);
+    }
+    
+    // Normal dice: Yd
+    if (ctx.normalDice) {
+      normalCount = parseInt(ctx.normalDice.getText(), 10);
+    }
+    
+    // Risk reduction: [+/-]rrN
+    if (ctx.riskReduction) {
+      const rrText = ctx.riskReduction.getText();
+      const rrMatch = rrText.match(/^[+-]?rr(\d+)$/);
+      if (rrMatch) {
+        riskReduction = parseInt(rrMatch[1], 10);
+      }
+    }
+    
+    // Difficulty: a/d/n
+    if (ctx.difficulty) {
+      const diff = ctx.difficulty.getText().toLowerCase();
+      if (diff === 'a') {
+        difficulty = 'advantage';
+        threshold = 4;
+      } else if (diff === 'd') {
+        difficulty = 'disadvantage';
+        threshold = 6;
+      } else {
+        difficulty = 'normal';
+        threshold = 5;
+      }
+    }
+    
+    // Validation: at least 1 die
+    const totalDice = riskCount + normalCount;
+    if (totalDice === 0) {
+      throw new Error('At least 1 die is required.');
+    }
+    
+    // Max 20 dice
+    if (totalDice > 20) {
+      throw new Error('Maximum pool size is 20 dice.');
+    }
+    
+    // Build config and roll
+    const config = {
+      riskCount,
+      normalCount,
+      riskReduction,
+      difficulty,
+      threshold
+    };
+    
+    const result = rollAnarchyPool(config);
+    
+    return new AnarchyRollResult(result);
   }
 
   // Generic roll: XdY[!][k/kl/adv/dis][s/f][t/r]

@@ -14,6 +14,24 @@ export default class R2Listener extends antlr4.tree.ParseTreeListener {
 	}
 
 
+	// Enter a parse tree produced by R2Parser#AnarchyRollTimesStmt.
+	enterAnarchyRollTimesStmt(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#AnarchyRollTimesStmt.
+	exitAnarchyRollTimesStmt(ctx) {
+	}
+
+
+	// Enter a parse tree produced by R2Parser#AnarchyRollStmt.
+	enterAnarchyRollStmt(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#AnarchyRollStmt.
+	exitAnarchyRollStmt(ctx) {
+	}
+
+
 	// Enter a parse tree produced by R2Parser#RollOnceStmt.
 	enterRollOnceStmt(ctx) {
 	}
@@ -266,6 +284,51 @@ export default class R2Listener extends antlr4.tree.ParseTreeListener {
 	}
 
 
+	// Enter a parse tree produced by R2Parser#targetNumberAndRaiseStep.
+	enterTargetNumberAndRaiseStep(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#targetNumberAndRaiseStep.
+	exitTargetNumberAndRaiseStep(ctx) {
+	}
+
+
+	// Enter a parse tree produced by R2Parser#additiveModifier.
+	enterAdditiveModifier(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#additiveModifier.
+	exitAdditiveModifier(ctx) {
+	}
+
+
+	// Enter a parse tree produced by R2Parser#fudgeRoll.
+	enterFudgeRoll(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#fudgeRoll.
+	exitFudgeRoll(ctx) {
+	}
+
+
+	// Enter a parse tree produced by R2Parser#carcosaRoll.
+	enterCarcosaRoll(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#carcosaRoll.
+	exitCarcosaRoll(ctx) {
+	}
+
+
+	// Enter a parse tree produced by R2Parser#wegD6Roll.
+	enterWegD6Roll(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#wegD6Roll.
+	exitWegD6Roll(ctx) {
+	}
+
+
 	// Enter a parse tree produced by R2Parser#savageWorldsRoll.
 	enterSavageWorldsRoll(ctx) {
 	}
@@ -329,48 +392,57 @@ export default class R2Listener extends antlr4.tree.ParseTreeListener {
 	}
 
 
-	// Enter a parse tree produced by R2Parser#targetNumberAndRaiseStep.
-	enterTargetNumberAndRaiseStep(ctx) {
+	// Enter a parse tree produced by R2Parser#anarchyRoll.
+	enterAnarchyRoll(ctx) {
 	}
 
-	// Exit a parse tree produced by R2Parser#targetNumberAndRaiseStep.
-	exitTargetNumberAndRaiseStep(ctx) {
-	}
-
-
-	// Enter a parse tree produced by R2Parser#additiveModifier.
-	enterAdditiveModifier(ctx) {
-	}
-
-	// Exit a parse tree produced by R2Parser#additiveModifier.
-	exitAdditiveModifier(ctx) {
+	// Exit a parse tree produced by R2Parser#anarchyRoll.
+	exitAnarchyRoll(ctx) {
 	}
 
 
-	// Enter a parse tree produced by R2Parser#fudgeRoll.
-	enterFudgeRoll(ctx) {
+	// Enter a parse tree produced by R2Parser#anMultiplier.
+	enterAnMultiplier(ctx) {
 	}
 
-	// Exit a parse tree produced by R2Parser#fudgeRoll.
-	exitFudgeRoll(ctx) {
-	}
-
-
-	// Enter a parse tree produced by R2Parser#carcosaRoll.
-	enterCarcosaRoll(ctx) {
-	}
-
-	// Exit a parse tree produced by R2Parser#carcosaRoll.
-	exitCarcosaRoll(ctx) {
+	// Exit a parse tree produced by R2Parser#anMultiplier.
+	exitAnMultiplier(ctx) {
 	}
 
 
-	// Enter a parse tree produced by R2Parser#wegD6Roll.
-	enterWegD6Roll(ctx) {
+	// Enter a parse tree produced by R2Parser#anRiskDice.
+	enterAnRiskDice(ctx) {
 	}
 
-	// Exit a parse tree produced by R2Parser#wegD6Roll.
-	exitWegD6Roll(ctx) {
+	// Exit a parse tree produced by R2Parser#anRiskDice.
+	exitAnRiskDice(ctx) {
+	}
+
+
+	// Enter a parse tree produced by R2Parser#anNormalDice.
+	enterAnNormalDice(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#anNormalDice.
+	exitAnNormalDice(ctx) {
+	}
+
+
+	// Enter a parse tree produced by R2Parser#anRiskReduction.
+	enterAnRiskReduction(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#anRiskReduction.
+	exitAnRiskReduction(ctx) {
+	}
+
+
+	// Enter a parse tree produced by R2Parser#anDifficulty.
+	enterAnDifficulty(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#anDifficulty.
+	exitAnDifficulty(ctx) {
 	}
 
 

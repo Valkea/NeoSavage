@@ -12,6 +12,18 @@ export default class R2Visitor extends antlr4.tree.ParseTreeVisitor {
 	}
 
 
+	// Visit a parse tree produced by R2Parser#AnarchyRollTimesStmt.
+	visitAnarchyRollTimesStmt(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
+	// Visit a parse tree produced by R2Parser#AnarchyRollStmt.
+	visitAnarchyRollStmt(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
 	// Visit a parse tree produced by R2Parser#RollOnceStmt.
 	visitRollOnceStmt(ctx) {
 	  return this.visitChildren(ctx);
@@ -180,6 +192,36 @@ export default class R2Visitor extends antlr4.tree.ParseTreeVisitor {
 	}
 
 
+	// Visit a parse tree produced by R2Parser#targetNumberAndRaiseStep.
+	visitTargetNumberAndRaiseStep(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
+	// Visit a parse tree produced by R2Parser#additiveModifier.
+	visitAdditiveModifier(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
+	// Visit a parse tree produced by R2Parser#fudgeRoll.
+	visitFudgeRoll(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
+	// Visit a parse tree produced by R2Parser#carcosaRoll.
+	visitCarcosaRoll(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
+	// Visit a parse tree produced by R2Parser#wegD6Roll.
+	visitWegD6Roll(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
 	// Visit a parse tree produced by R2Parser#savageWorldsRoll.
 	visitSavageWorldsRoll(ctx) {
 	  return this.visitChildren(ctx);
@@ -222,32 +264,38 @@ export default class R2Visitor extends antlr4.tree.ParseTreeVisitor {
 	}
 
 
-	// Visit a parse tree produced by R2Parser#targetNumberAndRaiseStep.
-	visitTargetNumberAndRaiseStep(ctx) {
+	// Visit a parse tree produced by R2Parser#anarchyRoll.
+	visitAnarchyRoll(ctx) {
 	  return this.visitChildren(ctx);
 	}
 
 
-	// Visit a parse tree produced by R2Parser#additiveModifier.
-	visitAdditiveModifier(ctx) {
+	// Visit a parse tree produced by R2Parser#anMultiplier.
+	visitAnMultiplier(ctx) {
 	  return this.visitChildren(ctx);
 	}
 
 
-	// Visit a parse tree produced by R2Parser#fudgeRoll.
-	visitFudgeRoll(ctx) {
+	// Visit a parse tree produced by R2Parser#anRiskDice.
+	visitAnRiskDice(ctx) {
 	  return this.visitChildren(ctx);
 	}
 
 
-	// Visit a parse tree produced by R2Parser#carcosaRoll.
-	visitCarcosaRoll(ctx) {
+	// Visit a parse tree produced by R2Parser#anNormalDice.
+	visitAnNormalDice(ctx) {
 	  return this.visitChildren(ctx);
 	}
 
 
-	// Visit a parse tree produced by R2Parser#wegD6Roll.
-	visitWegD6Roll(ctx) {
+	// Visit a parse tree produced by R2Parser#anRiskReduction.
+	visitAnRiskReduction(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
+	// Visit a parse tree produced by R2Parser#anDifficulty.
+	visitAnDifficulty(ctx) {
 	  return this.visitChildren(ctx);
 	}
 

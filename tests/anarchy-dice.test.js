@@ -1,9 +1,10 @@
 /**
- * Tests for Anarchy dice engine: parseAnarchyInput and rollAnarchyPool
+ * Tests for Anarchy dice engine - rolling only
+ * (Parsing tested via ANTLR4 integration tests)
  */
 
 import { strict as assert } from 'assert';
-import { parseAnarchyInput, rollAnarchyPool } from '../src/dice/anarchyDice.js';
+import { rollAnarchyPool } from '../src/dice/anarchyDice.js';
 
 // Test counter for reporting
 let testsPassed = 0;
@@ -25,174 +26,6 @@ function describe(name, fn) {
   console.log(`\n${name}`);
   fn();
 }
-
-// ============================================================
-// parseAnarchyInput tests
-// ============================================================
-
-describe('parseAnarchyInput - full syntax', () => {
-  test('parses "5r 3d + rr2 a" correctly', () => {
-    const result = parseAnarchyInput('5r 3d + rr2 a');
-    assert.equal(result.riskCount, 5);
-    assert.equal(result.normalCount, 3);
-    assert.equal(result.riskReduction, 2);
-    assert.equal(result.difficulty, 'advantage');
-    assert.equal(result.threshold, 4);
-  });
-
-  test('parses "2r 4d + rr1 d" correctly', () => {
-    const result = parseAnarchyInput('2r 4d + rr1 d');
-    assert.equal(result.riskCount, 2);
-    assert.equal(result.normalCount, 4);
-    assert.equal(result.riskReduction, 1);
-    assert.equal(result.difficulty, 'disadvantage');
-    assert.equal(result.threshold, 6);
-  });
-
-  test('parses "3r 2d + rr3 n" correctly', () => {
-    const result = parseAnarchyInput('3r 2d + rr3 n');
-    assert.equal(result.riskCount, 3);
-    assert.equal(result.normalCount, 2);
-    assert.equal(result.riskReduction, 3);
-    assert.equal(result.difficulty, 'normal');
-    assert.equal(result.threshold, 5);
-  });
-});
-
-describe('parseAnarchyInput - partial inputs', () => {
-  test('parses only risk dice "3r"', () => {
-    const result = parseAnarchyInput('3r');
-    assert.equal(result.riskCount, 3);
-    assert.equal(result.normalCount, 0);
-    assert.equal(result.riskReduction, 0);
-    assert.equal(result.difficulty, 'normal');
-  });
-
-  test('parses only normal dice "4d"', () => {
-    const result = parseAnarchyInput('4d');
-    assert.equal(result.riskCount, 0);
-    assert.equal(result.normalCount, 4);
-    assert.equal(result.riskReduction, 0);
-    assert.equal(result.difficulty, 'normal');
-  });
-
-  test('parses "5r 3d" with default difficulty', () => {
-    const result = parseAnarchyInput('5r 3d');
-    assert.equal(result.riskCount, 5);
-    assert.equal(result.normalCount, 3);
-    assert.equal(result.difficulty, 'normal');
-  });
-
-  test('parses "5r rr2" without sign prefix', () => {
-    const result = parseAnarchyInput('5r rr2');
-    assert.equal(result.riskCount, 5);
-    assert.equal(result.riskReduction, 2);
-  });
-
-  test('parses "5r - rr1" with minus sign', () => {
-    const result = parseAnarchyInput('5r - rr1');
-    assert.equal(result.riskCount, 5);
-    assert.equal(result.riskReduction, 1);
-  });
-});
-
-describe('parseAnarchyInput - token order flexibility', () => {
-  test('parses "a rr1 3d 2r" (reversed order)', () => {
-    const result = parseAnarchyInput('a rr1 3d 2r');
-    assert.equal(result.riskCount, 2);
-    assert.equal(result.normalCount, 3);
-    assert.equal(result.riskReduction, 1);
-    assert.equal(result.difficulty, 'advantage');
-  });
-
-  test('parses "rr3 d 1r 6d" (rr first)', () => {
-    const result = parseAnarchyInput('rr3 d 1r 6d');
-    assert.equal(result.riskCount, 1);
-    assert.equal(result.normalCount, 6);
-    assert.equal(result.riskReduction, 3);
-    assert.equal(result.difficulty, 'disadvantage');
-  });
-
-  test('parses "3d a 2r + rr2" (mixed order)', () => {
-    const result = parseAnarchyInput('3d a 2r + rr2');
-    assert.equal(result.riskCount, 2);
-    assert.equal(result.normalCount, 3);
-    assert.equal(result.riskReduction, 2);
-    assert.equal(result.difficulty, 'advantage');
-  });
-});
-
-describe('parseAnarchyInput - default values', () => {
-  test('default difficulty is normal when omitted', () => {
-    const result = parseAnarchyInput('5r 3d');
-    assert.equal(result.difficulty, 'normal');
-    assert.equal(result.threshold, 5);
-  });
-
-  test('default RR is 0 when omitted', () => {
-    const result = parseAnarchyInput('5r');
-    assert.equal(result.riskReduction, 0);
-  });
-
-  test('default normalCount is 0 when omitted', () => {
-    const result = parseAnarchyInput('5r a');
-    assert.equal(result.normalCount, 0);
-  });
-
-  test('default riskCount is 0 when omitted', () => {
-    const result = parseAnarchyInput('3d d');
-    assert.equal(result.riskCount, 0);
-  });
-});
-
-describe('parseAnarchyInput - error cases', () => {
-  test('throws on empty input', () => {
-    assert.throws(() => parseAnarchyInput(''), /no input/i);
-  });
-
-  test('throws on null input', () => {
-    assert.throws(() => parseAnarchyInput(null), /no input/i);
-  });
-
-  test('throws on no dice specified "a rr2"', () => {
-    assert.throws(() => parseAnarchyInput('a rr2'), /at least 1 die/i);
-  });
-
-  test('throws on 0r 0d', () => {
-    assert.throws(() => parseAnarchyInput('0r 0d'), /at least 1 die/i);
-  });
-
-  test('throws on unrecognized token "5r 3d xyz"', () => {
-    assert.throws(() => parseAnarchyInput('5r 3d xyz'), /unrecognized token.*xyz/i);
-  });
-
-  test('throws on pool exceeding 20 "12r 10d"', () => {
-    assert.throws(() => parseAnarchyInput('12r 10d'), /maximum pool size.*20/i);
-  });
-
-  test('throws on duplicate risk dice "5r 3r"', () => {
-    assert.throws(() => parseAnarchyInput('5r 3r'), /duplicate/i);
-  });
-
-  test('throws on duplicate normal dice "5d 3d"', () => {
-    assert.throws(() => parseAnarchyInput('5d 3d'), /duplicate/i);
-  });
-
-  test('accepts max pool of 20 "10r 10d"', () => {
-    const result = parseAnarchyInput('10r 10d');
-    assert.equal(result.riskCount + result.normalCount, 20);
-  });
-});
-
-describe('parseAnarchyInput - case insensitivity', () => {
-  test('handles uppercase "5R 3D + RR2 A"', () => {
-    const result = parseAnarchyInput('5R 3D + RR2 A');
-    assert.equal(result.riskCount, 5);
-    assert.equal(result.normalCount, 3);
-    assert.equal(result.riskReduction, 2);
-    assert.equal(result.difficulty, 'advantage');
-  });
-});
 
 // ============================================================
 // rollAnarchyPool tests
@@ -227,7 +60,6 @@ describe('rollAnarchyPool - success counting by difficulty', () => {
   });
 
   test('risk dice contribute 2 successes each', () => {
-    // We'll manually verify the math is correct for any random roll
     const config = { riskCount: 5, normalCount: 3, riskReduction: 3, difficulty: 'normal', threshold: 5 };
     const result = rollAnarchyPool(config);
 
@@ -269,7 +101,6 @@ describe('rollAnarchyPool - fumble detection', () => {
   });
 
   test('normal dice 1s do not affect fumble count', () => {
-    // Run multiple times to increase confidence
     for (let i = 0; i < 20; i++) {
       const config = { riskCount: 0, normalCount: 10, riskReduction: 0, difficulty: 'normal', threshold: 5 };
       const result = rollAnarchyPool(config);
@@ -313,7 +144,6 @@ describe('rollAnarchyPool - risk reduction', () => {
 
 describe('rollAnarchyPool - disaster auto-fail', () => {
   test('disaster sets successes to 0 and isDisaster true', () => {
-    // Run many times and check that when disaster, successes are 0
     for (let i = 0; i < 50; i++) {
       const config = { riskCount: 10, normalCount: 5, riskReduction: 0, difficulty: 'advantage', threshold: 4 };
       const result = rollAnarchyPool(config);

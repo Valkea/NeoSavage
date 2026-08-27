@@ -198,6 +198,12 @@ export default class R2Visitor extends antlr4.tree.ParseTreeVisitor {
 	}
 
 
+	// Visit a parse tree produced by R2Parser#hitsStep.
+	visitHitsStep(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
 	// Visit a parse tree produced by R2Parser#additiveModifier.
 	visitAdditiveModifier(ctx) {
 	  return this.visitChildren(ctx);

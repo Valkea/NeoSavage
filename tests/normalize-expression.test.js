@@ -28,12 +28,14 @@ function normalizeExpression(expression) {
     // Extract all modifier types from rest
     const targetMatch = rest.match(/[tT](\d+)/);
     const raiseMatch = rest.match(/[rR](\d+)/);
+    const hitsMatch = rest.match(/[hH](\d+)/);
     const modifierMatch = rest.match(/([+-]\d+)/);
 
-    // Rebuild in correct order: repeat + base + target + raise + modifier
+    // Rebuild in correct order: repeat + base + target + raise + hits + modifier
     let normalized = repeatPrefix + baseRoll;
     if (targetMatch) normalized += 't' + targetMatch[1];
     if (raiseMatch) normalized += 'r' + raiseMatch[1];
+    if (hitsMatch) normalized += 'h' + hitsMatch[1];
     if (modifierMatch) normalized += modifierMatch[1];
 
     return normalized;
@@ -51,9 +53,10 @@ function normalizeExpression(expression) {
     const keepMatch = rest.match(/([kK][lL]?|adv|dis)(\d*)/i);
     const targetMatch = rest.match(/[tT](\d+)/);
     const raiseMatch = rest.match(/[rR](\d+)/);
+    const hitsMatch = rest.match(/[hH](\d+)/);
     const modifierMatch = rest.match(/([+-]\d+)/);
 
-    // Rebuild: repeat + base + explosion + keep + target + raise + modifier
+    // Rebuild: repeat + base + explosion + keep + target + raise + hits + modifier
     let normalized = repeatPrefix + baseRoll + explosion;
     if (keepMatch) {
       // Normalize keep operation (kl, kL, KL -> kl; k, K -> k)
@@ -62,6 +65,7 @@ function normalizeExpression(expression) {
     }
     if (targetMatch) normalized += 't' + targetMatch[1];
     if (raiseMatch) normalized += 'r' + raiseMatch[1];
+    if (hitsMatch) normalized += 'h' + hitsMatch[1];
     if (modifierMatch) normalized += modifierMatch[1];
 
     return normalized;
@@ -503,6 +507,62 @@ describe('Multi-Dice Expressions', () => {
     assert.equal(normalizeExpression('2d6+2k1'), '2d6k1+2');
     assert.equal(normalizeExpression('1d4'), '1d4');
     assert.equal(normalizeExpression('3d8+3'), '3d8+3');
+  });
+});
+
+// ============================================================================
+// Test Suite: Hits Flag (h<N>) Normalization
+// ============================================================================
+
+describe('Hits Flag (h<N>) Normalization', () => {
+  test('should keep h<N> after base for generic rolls', () => {
+    assert.equal(normalizeExpression('5d6h4'), '5d6h4');
+    assert.equal(normalizeExpression('2d6h4'), '2d6h4');
+    assert.equal(normalizeExpression('3d8h5'), '3d8h5');
+  });
+
+  test('should reorder h<N> before numeric modifier for generic rolls', () => {
+    assert.equal(normalizeExpression('5d6+5h4'), '5d6h4+5');
+    assert.equal(normalizeExpression('5d6h4+5'), '5d6h4+5');
+    assert.equal(normalizeExpression('5d6-2h4'), '5d6h4-2');
+  });
+
+  test('should order t then h then modifier deterministically (generic)', () => {
+    assert.equal(normalizeExpression('5d6t4h5+2'), '5d6t4h5+2');
+    assert.equal(normalizeExpression('5d6+2h5t4'), '5d6t4h5+2');
+    assert.equal(normalizeExpression('5d6h5t4'), '5d6t4h5');
+  });
+
+  test('should compose h<N> with explosion and keep (generic)', () => {
+    assert.equal(normalizeExpression('5d6!k3h4'), '5d6!k3h4');
+    assert.equal(normalizeExpression('5d6!h4k3'), '5d6!k3h4');
+    assert.equal(normalizeExpression('5d6!+2k3h4'), '5d6!k3h4+2');
+  });
+
+  test('should order h<N> before modifier for Savage Worlds', () => {
+    assert.equal(normalizeExpression('s8h5'), 's8h5');
+    assert.equal(normalizeExpression('s8+2h5'), 's8h5+2');
+    assert.equal(normalizeExpression('s8t4r4h5+2'), 's8t4r4h5+2');
+    assert.equal(normalizeExpression('s8+2h5t4r4'), 's8t4r4h5+2');
+  });
+
+  test('normalized hits expressions should be idempotent', () => {
+    const expressions = [
+      '5d6h4',
+      '5d6t4h5+2',
+      '5d6!k3h4+2',
+      's8t4r4h5+2',
+      '2x3d8h5+1',
+    ];
+    expressions.forEach(expr => {
+      assert.equal(normalizeExpression(expr), expr);
+    });
+  });
+
+  test('should leave t-only and SW t/r strings unchanged (regression)', () => {
+    assert.equal(normalizeExpression('2d6t4'), '2d6t4');
+    assert.equal(normalizeExpression('s8t4r4'), 's8t4r4');
+    assert.equal(normalizeExpression('s8t4r4+2'), 's8t4r4+2');
   });
 });
 

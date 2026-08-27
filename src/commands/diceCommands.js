@@ -45,12 +45,14 @@ function normalizeExpression(expression) {
     // Extract all modifier types from rest
     const targetMatch = rest.match(/[tT](\d+)/);
     const raiseMatch = rest.match(/[rR](\d+)/);
+    const hitsMatch = rest.match(/[hH](\d+)/);
     const modifierMatch = rest.match(/([+-]\d+)/);
 
-    // Rebuild in correct order: repeat + base + target + raise + modifier
+    // Rebuild in correct order: repeat + base + target + raise + hits + modifier
     let normalized = repeatPrefix + baseRoll;
     if (targetMatch) normalized += 't' + targetMatch[1];
     if (raiseMatch) normalized += 'r' + raiseMatch[1];
+    if (hitsMatch) normalized += 'h' + hitsMatch[1];
     if (modifierMatch) normalized += modifierMatch[1];
 
     return normalized;
@@ -68,9 +70,10 @@ function normalizeExpression(expression) {
     const keepMatch = rest.match(/([kK][lL]?|adv|dis)(\d*)/i);
     const targetMatch = rest.match(/[tT](\d+)/);
     const raiseMatch = rest.match(/[rR](\d+)/);
+    const hitsMatch = rest.match(/[hH](\d+)/);
     const modifierMatch = rest.match(/([+-]\d+)/);
 
-    // Rebuild: repeat + base + explosion + keep + target + raise + modifier
+    // Rebuild: repeat + base + explosion + keep + target + raise + hits + modifier
     let normalized = repeatPrefix + baseRoll + explosion;
     if (keepMatch) {
       // Normalize keep operation (kl, kL, KL -> kl; k, K -> k)
@@ -79,6 +82,7 @@ function normalizeExpression(expression) {
     }
     if (targetMatch) normalized += 't' + targetMatch[1];
     if (raiseMatch) normalized += 'r' + raiseMatch[1];
+    if (hitsMatch) normalized += 'h' + hitsMatch[1];
     if (modifierMatch) normalized += modifierMatch[1];
 
     return normalized;
@@ -96,11 +100,13 @@ function normalizeExpression(expression) {
 function parseRollModifiers(expression) {
   const targetMatch = expression.match(/t(\d+)/i);
   const raiseMatch = expression.match(/r(\d+)/i);
+  const hitsMatch = expression.match(/h(\d+)/i);
   const modifierMatch = expression.match(/([+-]\d+)/);
 
   return {
     targetNumber: targetMatch ? parseInt(targetMatch[1]) : null,
     raiseInterval: raiseMatch ? parseInt(raiseMatch[1]) : null,
+    hitsTarget: hitsMatch ? parseInt(hitsMatch[1]) : null,
     modifier: modifierMatch ? parseInt(modifierMatch[1]) : 0
   };
 }
@@ -544,7 +550,8 @@ export async function cmd_roll_help(interaction) {
         value: `\`/roll dice:2d6\` - Roll 2 six-sided dice
 \`/roll dice:d20\` - Roll 1 twenty-sided die
 \`/roll dice:3d8+2\` - Roll 3d8 and add a +2 **modifier**
-\`/roll dice:d6!\` - Roll 1 six-sided die with **exploding/acing**`,
+\`/roll dice:d6!\` - Roll 1 six-sided die with **exploding/acing**
+\`/roll dice:5d6h4\` - Roll 5d6 and **count hits** (dice ≥ 4)`,
         inline: false
       },
       {
@@ -552,7 +559,8 @@ export async function cmd_roll_help(interaction) {
         value: `\`/roll dice:s8\` - Trait d8 + Wild d6
 \`/roll dice:s10+2\` - Trait d10 + Wild d6 + 2 **modifier**
 \`/roll dice:s8t6\` - Trait d8 + Wild d6 + **target** Number of 6
-\`/roll dice:s12t8r5\` - Trait d12 + Wild d6 + target of 8 + **raise** every 5`,
+\`/roll dice:s12t8r5\` - Trait d12 + Wild d6 + target of 8 + **raise** every 5
+\`/roll dice:s8h5\` - Trait d8 + Wild d6 + **count hits** (dice ≥ 5)`,
         inline: false
       },
       {
@@ -572,6 +580,19 @@ export async function cmd_roll_help(interaction) {
         inline: false
       },
       {
+        name: '🎯 Hits Flag (Count Successes)',
+        value: `**\`h<N>\`** counts each **individual die** whose result is **≥ N** (works on top of any roll).
+\`/roll dice:5d6h4\` - Roll 5d6, count dice showing **4 or more** as hits
+\`/roll dice:3d8h5\` - Roll 3d8, count dice showing **5 or more** as hits
+\`/roll dice:5d6+5h4\` - Hits count **raw dice** (≥ 4); \`+5\` applies to the **total only**
+\`/roll dice:5d6!k3h4\` - Explode, keep highest 3, then **count hits** (≥ 4)
+\`/roll dice:s8h5\` - Savage Worlds trait/wild dice **count hits** (≥ 5)
+
+• **Valid range:** \`2 ≤ N ≤ die value\` — outside that, the flag is **silently ignored** (e.g. \`5d6h1\`, \`5d6h7\`, Fudge \`4dFh2\`)
+• **Different from \`t<N>\`:** \`t\` compares the **total** (Savage success/raises); \`h\` counts **each die**`,
+        inline: false
+      },
+      {
         name: '🔢 Multiple Rolls',
         value: `\`/roll dice:3xd20\` - Roll \`d20\` **three times**
 \`/roll dice:5x2d4!\` - Roll \`2d4!\` **five times**
@@ -584,6 +605,7 @@ export async function cmd_roll_help(interaction) {
         name: '📊 Multi-Group Rolls',
         value: `\`/roll dice:3d6 / 4d8 / 3d12\` - **Combined**: Roll all groups, show total
 \`/roll dice:2d6+2 / s8t3r2+2 / 5d20!k2+3\` - **Mixed types** with total
+\`/roll dice:2d6h4 / 3d8h5\` - **Per-group hits** (each counted vs its own die)
 \`/roll dice:3d6 / 4d8 / 3d12 /split\` - **Separate messages**
 \`/roll dice:s10 / 2d8+3 /s\` - **Split mode** (short flag)
 
@@ -659,6 +681,7 @@ export async function cmd_roll_help(interaction) {
 \`s10+5r2t5\` = \`s10r2t5+5\` = \`s10t5+5r2\` ✅
 \`3d6!+5k2\` = \`3d6!k2+5\` = \`3d6k2!+5\` ✅
 \`3d6+2kl2\` = \`3d6kl2+2\` ✅
+\`5d6+2h5t4\` = \`5d6t4h5+2\` ✅
 \`3xs8+2r3t5\` = \`3xs8r3t5+2\` ✅
 
 *The bot automatically reorders modifiers for you!*`,

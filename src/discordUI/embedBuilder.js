@@ -110,8 +110,25 @@ function formatGenericRoll(result) {
   let output = `**${result.value}** ← **[** ${diceDisplay} **]**`;
   output += formatDroppedDice(result.droppedDice);
   output += formatModifier(result.modifier);
+  output += formatHitsLine(result.hits);
 
   return output;
+}
+
+/**
+ * Format the per-die hits line (h<N> flag) shared by all mode formatters.
+ * Mirrors the Savage Worlds success styling: ✅ with a star per hit, or 💀 on zero.
+ * @param {Object|null} hits - Hit data { target, count } or null/undefined when inactive
+ * @returns {string} Formatted hits line (leading newline) or empty string
+ */
+function formatHitsLine(hits) {
+  if (!hits) return '';
+  const label = hits.count === 1 ? 'hit' : 'hits';
+  if (hits.count > 0) {
+    const stars = '⭐'.repeat(hits.count);
+    return `\n✅ ${hits.count} ${label} ${stars} ( 🎯 ${hits.target} )`;
+  }
+  return `\n❌ No hit ( 🎯 ${hits.target} )`;
 }
 
 /**
@@ -179,6 +196,7 @@ function formatSavageWildRoll(result) {
   output += `**Result:** **${result.value}** • used ${result.usedDie} die`;
   output += formatModifier(result.modifier);
   output += formatRaises(result.raises, result.targetNumber, result.raiseInterval);
+  output += formatHitsLine(result.hits);
 
   return output;
 }
@@ -230,6 +248,9 @@ export function createWildDieEmbed(expression, result, targetNumber = null, rais
     const ri = result.raiseInterval !== null ? result.raiseInterval : raiseInterval;
     finalResultText += formatRaises(result.raises, tn, ri);
   }
+
+  // Add per-die hits line if the h<N> flag was active
+  finalResultText += formatHitsLine(result.hits);
 
   // Add final result field
   fields.push({

@@ -293,6 +293,15 @@ export default class R2Listener extends antlr4.tree.ParseTreeListener {
 	}
 
 
+	// Enter a parse tree produced by R2Parser#hitsStep.
+	enterHitsStep(ctx) {
+	}
+
+	// Exit a parse tree produced by R2Parser#hitsStep.
+	exitHitsStep(ctx) {
+	}
+
+
 	// Enter a parse tree produced by R2Parser#additiveModifier.
 	enterAdditiveModifier(ctx) {
 	}

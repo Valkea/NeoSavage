@@ -51,7 +51,7 @@ expression
 // ================================================
 
 genericRoll
-    :   (t1=term)? ('d'|'D') (t2=dieFacetsTerm) (excl='!')? genericRollSuffix?
+    :   (t1=term)? ('d'|'D') (t2=dieFacetsTerm) (excl='!')? genericRollSuffix? hitsStep?
     ;
 
 dieFacetsTerm: term | '%';
@@ -70,12 +70,17 @@ targetNumberAndRaiseStep
     |   ('tn'|'TN') tgtn=term ('+'|'-')?
     ;
 
+// Per-die hits flag: counts individual dice whose raw result is >= hn
+hitsStep
+    :   ('h'|'H') hn=term
+    ;
+
 additiveModifier
     :   op=('+'|'-') em=expression
     ;
 
 fudgeRoll
-    :   (t=term)? ('dF'|'df'|'DF')
+    :   (t=term)? ('dF'|'df'|'DF') hitsStep?
     ;
 
 carcosaRoll
@@ -83,7 +88,7 @@ carcosaRoll
     ;
 
 wegD6Roll
-    :   (t=term) ('w'|'W')
+    :   (t=term) ('w'|'W') hitsStep?
     ;
 
 // ================================================
@@ -92,7 +97,7 @@ wegD6Roll
 
 savageWorldsRoll
     :   (t1=term)? ('s'|'S') t2=term (('w'|'W') t3=term)?
-        targetNumberAndRaiseStep?
+        targetNumberAndRaiseStep? hitsStep?
     ;
 
 savageWorldsExtrasRoll

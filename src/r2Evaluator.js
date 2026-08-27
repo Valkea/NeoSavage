@@ -127,6 +127,59 @@ export class SuccessFailRollResult extends RollResult {
 }
 
 /**
+ * Count per-die hits for the generalized `h<N>` hits flag.
+ *
+ * A "hit" is a single rolled face whose value (independent of any numeric
+ * modifier applied to the roll) is greater than or equal to the target. For
+ * exploding/acing dice, every face in the explosion chain is evaluated on its
+ * own, so a die that rolls e.g. `10, 9` against target 7 counts as two hits.
+ * The flag is only active when `2 <= target <= dieValue` (dieValue = max face
+ * of the die). When the target is missing or out of range the function returns
+ * null so callers can treat the flag as absent.
+ *
+ * @param {Array} dice - Array of die structures ({value, nextRoll} chain or {total})
+ * @param {number|null} target - Requested hit target (N)
+ * @param {number} dieValue - Maximum face value of the die being evaluated
+ * @returns {{target: number, count: number}|null} Hit data, or null if inactive
+ */
+export function countHits(dice, target, dieValue) {
+  if (target === null || target === undefined) return null;
+  if (target < 2 || target > dieValue) return null;
+  let count = 0;
+  for (const die of dice) count += countDieFaceHits(die, target);
+  return { target, count };
+}
+
+/**
+ * Count every rolled face of a single die (including explosion continuations)
+ * that meets or exceeds the target. Falls back to the die's `total` for flat
+ * die structures that carry no per-face value.
+ * @param {Object} die - Die structure ({value, nextRoll} chain or {total})
+ * @param {number} target - Hit target (N)
+ * @returns {number} Number of qualifying faces on this die
+ */
+function countDieFaceHits(die, target) {
+  let count = 0;
+  let current = die;
+  while (current) {
+    const face = current.value !== undefined ? current.value : current.total;
+    if (face >= target) count++;
+    current = current.nextRoll || null;
+  }
+  return count;
+}
+
+/**
+ * Parse a hitsStep grammar context into a numeric target, or null if absent.
+ * @param {Object|null} hitsCtx - hitsStep() parse context
+ * @returns {number|null}
+ */
+function parseHitsTarget(hitsCtx) {
+  if (!hitsCtx || !hitsCtx.hn) return null;
+  return parseInt(hitsCtx.hn.getText());
+}
+
+/**
  * R2 Expression Evaluator Visitor
  * Implements the visitor pattern for evaluating R2 dice expressions
  * Internal class - not exported, used by evaluateExpression
@@ -408,14 +461,21 @@ class R2EvaluatorVisitor extends R2Visitor {
 
     // Handle suffixes (keep, success/fail, target number)
     const suffix = rollCtx.genericRollSuffix();
+    let result;
     if (suffix) {
-      return this.applyGenericSuffix(dice, suffix, sides);
+      result = this.applyGenericSuffix(dice, suffix, sides);
+    } else {
+      // Calculate total
+      const total = dice.reduce((sum, die) => sum + die.total, 0);
+      result = new GenericRollResult(total, dice, null, []);
     }
 
-    // Calculate total
-    const total = dice.reduce((sum, die) => sum + die.total, 0);
+    // Per-die hits flag (h<N>): count raw dice results >= N, validated 2..sides
+    const hitsTarget = rollCtx.hitsStep ? parseHitsTarget(rollCtx.hitsStep()) : null;
+    const hits = countHits(dice, hitsTarget, sides);
+    if (hits) result.hits = hits;
 
-    return new GenericRollResult(total, dice, null, []);
+    return result;
   }
 
   // Savage Worlds roll: s8, s8w6, s12w6
@@ -440,6 +500,11 @@ class R2EvaluatorVisitor extends R2Visitor {
       if (tnCtx.tgtn) targetNumber = parseInt(tnCtx.tgtn.getText());
     }
 
+    // Per-die hits flag (h<N>): count trait/wild dice whose raw result >= N.
+    // dieValue uses the larger of the two die sizes so either die can qualify.
+    const hitsTarget = rollCtx.hitsStep ? parseHitsTarget(rollCtx.hitsStep()) : null;
+    const hitDieValue = Math.max(traitDieSize, wildDieSize);
+
     // Single roll
     if (count === 1) {
       const traitDie = rollAcingDie(traitDieSize);
@@ -461,7 +526,10 @@ class R2EvaluatorVisitor extends R2Visitor {
         description: success ? 'Success' : 'Failure'
       };
 
-      return new SavageWildRollResult(baseValue, traitDie, wildDie, usedDie, 0, effectiveTN, effectiveRI, raises);
+      const result = new SavageWildRollResult(baseValue, traitDie, wildDie, usedDie, 0, effectiveTN, effectiveRI, raises);
+      const hits = countHits([traitDie, wildDie], hitsTarget, hitDieValue);
+      if (hits) result.hits = hits;
+      return result;
     }
 
     // Multiple rolls - each roll is a complete savageWild structure
@@ -487,7 +555,10 @@ class R2EvaluatorVisitor extends R2Visitor {
         description: success ? 'Success' : 'Failure'
       };
 
-      rolls.push(new SavageWildRollResult(baseValue, traitDie, wildDie, usedDie, 0, effectiveTN, effectiveRI, raises));
+      const roll = new SavageWildRollResult(baseValue, traitDie, wildDie, usedDie, 0, effectiveTN, effectiveRI, raises);
+      const hits = countHits([traitDie, wildDie], hitsTarget, hitDieValue);
+      if (hits) roll.hits = hits;
+      rolls.push(roll);
     }
 
     const total = rolls.reduce((sum, r) => sum + r.value, 0);
@@ -542,7 +613,15 @@ class R2EvaluatorVisitor extends R2Visitor {
     }
 
     const symbols = rolls.map(v => v === -1 ? '−' : v === 0 ? '0' : '+').join(' ');
-    return new RollResult(total, `[${symbols}] = ${total}`);
+    const result = new RollResult(total, `[${symbols}] = ${total}`);
+
+    // Per-die hits flag: Fudge faces are -1/0/+1 so dieValue is 1; a valid target
+    // (>= 2) can never be reached, so countHits returns null and the flag is ignored.
+    const hitsTarget = rollCtx.hitsStep ? parseHitsTarget(rollCtx.hitsStep()) : null;
+    const hits = countHits(rolls.map(v => ({ total: v })), hitsTarget, 1);
+    if (hits) result.hits = hits;
+
+    return result;
   }
 
   // WEG D6: 5W (5d6 with wild die)
@@ -566,7 +645,15 @@ class R2EvaluatorVisitor extends R2Visitor {
     total += wildDieValue.total;
 
     const desc = `Regular: [${rolls.join(', ')}], Wild: ${this.formatAcingRoll(wildDieValue)}`;
-    return new RollResult(total, desc);
+    const result = new RollResult(total, desc);
+
+    // Per-die hits flag (h<N>): count raw d6 results (regular dice + wild die total)
+    const hitsTarget = rollCtx.hitsStep ? parseHitsTarget(rollCtx.hitsStep()) : null;
+    const hitDice = [...rolls.map(v => ({ total: v })), { total: wildDieValue.total }];
+    const hits = countHits(hitDice, hitsTarget, 6);
+    if (hits) result.hits = hits;
+
+    return result;
   }
 
   // Arithmetic operations
@@ -593,7 +680,10 @@ class R2EvaluatorVisitor extends R2Visitor {
 
     // If left side is a dice roll, add modifier to it
     if (left.rollType === 'generic') {
-      return new GenericRollResult(result, left.dice, modifierValue, left.droppedDice, left.keepOperation);
+      const modified = new GenericRollResult(result, left.dice, modifierValue, left.droppedDice, left.keepOperation);
+      // Hits are counted from raw dice, so they survive the total-only modifier
+      if (left.hits) modified.hits = left.hits;
+      return modified;
     } else if (left.rollType === 'savageWild') {
       // Recalculate raises if there's a target number
       const raises = left.raises && left.targetNumber !== null ? {
@@ -603,7 +693,10 @@ class R2EvaluatorVisitor extends R2Visitor {
         description: result >= left.targetNumber ? 'Success' : 'Failure'
       } : left.raises;
 
-      return new SavageWildRollResult(result, left.traitDie, left.wildDie, left.usedDie, modifierValue, left.targetNumber, left.raiseInterval, raises);
+      const swResult = new SavageWildRollResult(result, left.traitDie, left.wildDie, left.usedDie, modifierValue, left.targetNumber, left.raiseInterval, raises);
+      // Hits are counted from raw dice, so they survive the total-only modifier
+      if (left.hits) swResult.hits = left.hits;
+      return swResult;
     }
 
     // Simple arithmetic

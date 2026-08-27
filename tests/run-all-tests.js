@@ -27,6 +27,11 @@ const testSuites = [
     name: 'Anarchy Dice Tests',
     file: 'anarchy-dice.test.js',
     description: 'Tests for Anarchy RPG risk dice engine (parser and roller)'
+  },
+  {
+    name: 'Hits Flag Tests',
+    file: 'hits-flag.test.js',
+    description: 'Tests for the per-die hits flag (h<N>) across roll modes'
   }
 ];
 

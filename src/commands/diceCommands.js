@@ -59,11 +59,11 @@ function normalizeExpression(expression) {
   }
 
   // For generic rolls (d notation)
-  // Extract: base roll, explosion (!), keep (k/kl/adv/dis), target/raise, modifiers
-  const genericMatch = rollExpression.match(/^(\d*[dD]\d+%?)(!)?(.*)$/);
+  // Extract: base roll, explosion (! with optional threshold), keep (k/kl/adv/dis), target/raise, modifiers
+  const genericMatch = rollExpression.match(/^(\d*[dD]\d+%?)(!\d*)?(.*)$/);
   if (genericMatch) {
     const baseRoll = genericMatch[1]; // e.g., "3d6"
-    const explosion = genericMatch[2] || ''; // "!" or ""
+    const explosion = genericMatch[2] || ''; // "!", "!8", or ""
     const rest = genericMatch[3]; // everything after explosion
 
     // Extract modifier types (keep can have optional number: k, k2, kl, kl3, adv, dis)
@@ -550,7 +550,8 @@ export async function cmd_roll_help(interaction) {
         value: `\`/roll dice:2d6\` - Roll 2 six-sided dice
 \`/roll dice:d20\` - Roll 1 twenty-sided die
 \`/roll dice:3d8+2\` - Roll 3d8 and add a +2 **modifier**
-\`/roll dice:d6!\` - Roll 1 six-sided die with **exploding/acing**
+\`/roll dice:d6!\` - Roll 1 six-sided die with **exploding/acing** (on max face)
+\`/roll dice:d6!5\` - Explode on every die **≥ 5** (threshold)
 \`/roll dice:5d6h4\` - Roll 5d6 and **count hits** (dice ≥ 4)`,
         inline: false
       },

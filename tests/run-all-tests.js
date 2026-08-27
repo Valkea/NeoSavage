@@ -32,6 +32,11 @@ const testSuites = [
     name: 'Hits Flag Tests',
     file: 'hits-flag.test.js',
     description: 'Tests for the per-die hits flag (h<N>) across roll modes'
+  },
+  {
+    name: 'Explode Threshold Tests',
+    file: 'explode-threshold.test.js',
+    description: 'Tests for the explode threshold value (XdY!N) engine and evaluator'
   }
 ];
 

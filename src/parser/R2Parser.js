@@ -5,7 +5,7 @@ import R2Listener from './R2Listener.js';
 import R2Visitor from './R2Visitor.js';
 
 const serializedATN = ["\u0003\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786",
-    "\u5964\u0003B\u0143\u0004\u0002\t\u0002\u0004\u0003\t\u0003\u0004\u0004",
+    "\u5964\u0003B\u0146\u0004\u0002\t\u0002\u0004\u0003\t\u0003\u0004\u0004",
     "\t\u0004\u0004\u0005\t\u0005\u0004\u0006\t\u0006\u0004\u0007\t\u0007",
     "\u0004\b\t\b\u0004\t\t\t\u0004\n\t\n\u0004\u000b\t\u000b\u0004\f\t\f",
     "\u0004\r\t\r\u0004\u000e\t\u000e\u0004\u000f\t\u000f\u0004\u0010\t\u0010",
@@ -30,83 +30,84 @@ const serializedATN = ["\u0003\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786",
     "\u0003\u0005\u0005\u0005\u0092\n\u0005\u0003\u0005\u0003\u0005\u0005",
     "\u0005\u0096\n\u0005\u0003\u0005\u0007\u0005\u0099\n\u0005\f\u0005\u000e",
     "\u0005\u009c\u000b\u0005\u0003\u0006\u0005\u0006\u009f\n\u0006\u0003",
-    "\u0006\u0003\u0006\u0003\u0006\u0005\u0006\u00a4\n\u0006\u0003\u0006",
+    "\u0006\u0003\u0006\u0003\u0006\u0003\u0006\u0005\u0006\u00a5\n\u0006",
     "\u0005\u0006\u00a7\n\u0006\u0003\u0006\u0005\u0006\u00aa\n\u0006\u0003",
-    "\u0007\u0003\u0007\u0005\u0007\u00ae\n\u0007\u0003\b\u0003\b\u0005\b",
-    "\u00b2\n\b\u0003\b\u0003\b\u0003\b\u0003\b\u0005\b\u00b8\n\b\u0003\b",
-    "\u0003\b\u0003\b\u0003\b\u0003\b\u0003\b\u0005\b\u00c0\n\b\u0003\t\u0003",
-    "\t\u0003\t\u0003\t\u0003\t\u0003\t\u0005\t\u00c8\n\t\u0003\t\u0003\t",
-    "\u0003\t\u0003\t\u0005\t\u00ce\n\t\u0003\t\u0003\t\u0003\t\u0005\t\u00d3",
-    "\n\t\u0005\t\u00d5\n\t\u0003\n\u0003\n\u0003\n\u0003\u000b\u0003\u000b",
-    "\u0003\u000b\u0003\f\u0005\f\u00de\n\f\u0003\f\u0003\f\u0005\f\u00e2",
-    "\n\f\u0003\r\u0005\r\u00e5\n\r\u0003\r\u0003\r\u0003\u000e\u0003\u000e",
-    "\u0003\u000e\u0005\u000e\u00ec\n\u000e\u0003\u000f\u0005\u000f\u00ef",
-    "\n\u000f\u0003\u000f\u0003\u000f\u0003\u000f\u0003\u000f\u0005\u000f",
-    "\u00f5\n\u000f\u0003\u000f\u0005\u000f\u00f8\n\u000f\u0003\u000f\u0005",
-    "\u000f\u00fb\n\u000f\u0003\u0010\u0003\u0010\u0003\u0010\u0005\u0010",
-    "\u0100\n\u0010\u0003\u0011\u0003\u0011\u0003\u0011\u0007\u0011\u0105",
-    "\n\u0011\f\u0011\u000e\u0011\u0108\u000b\u0011\u0003\u0012\u0003\u0012",
-    "\u0003\u0012\u0003\u0012\u0003\u0012\u0003\u0012\u0003\u0012\u0005\u0012",
-    "\u0111\n\u0012\u0003\u0012\u0005\u0012\u0114\n\u0012\u0003\u0012\u0003",
-    "\u0012\u0005\u0012\u0118\n\u0012\u0003\u0012\u0005\u0012\u011b\n\u0012",
-    "\u0003\u0013\u0003\u0013\u0005\u0013\u011f\n\u0013\u0003\u0013\u0005",
-    "\u0013\u0122\n\u0013\u0003\u0013\u0005\u0013\u0125\n\u0013\u0003\u0014",
-    "\u0003\u0014\u0003\u0014\u0003\u0015\u0003\u0015\u0003\u0015\u0003\u0016",
-    "\u0003\u0016\u0003\u0016\u0003\u0017\u0005\u0017\u0131\n\u0017\u0003",
-    "\u0017\u0003\u0017\u0003\u0017\u0003\u0018\u0003\u0018\u0003\u0019\u0003",
-    "\u0019\u0003\u0019\u0003\u0019\u0005\u0019\u013c\n\u0019\u0003\u0019",
-    "\u0003\u0019\u0003\u0019\u0005\u0019\u0141\n\u0019\u0003\u0019\u0002",
-    "\u0003\b\u001a\u0002\u0004\u0006\b\n\f\u000e\u0010\u0012\u0014\u0016",
-    "\u0018\u001a\u001c\u001e \"$&(*,.0\u0002\u0017\u0003\u0002\u0004\u0005",
-    "\u0003\u0002\u0006\u0007\u0003\u0002\n\u000b\u0003\u0002\f\r\u0003\u0002",
-    "\u0014\u0015\u0003\u0002\u0010\u0012\u0003\u0002\u0016\u0017\u0003\u0002",
-    "\u0019\u001e\u0003\u0002\u001f \u0003\u0002!\"\u0003\u0002#$\u0003\u0002",
-    "%&\u0003\u0002\'(\u0003\u0002)*\u0003\u0002+,\u0003\u0002-/\u0003\u0002",
-    "02\u0003\u000234\u0003\u000256\u0003\u000278\u0004\u0002\u0016\u0016",
-    ":;\u0002\u0171\u00022\u0003\u0002\u0002\u0002\u0004h\u0003\u0002\u0002",
-    "\u0002\u0006k\u0003\u0002\u0002\u0002\b\u0086\u0003\u0002\u0002\u0002",
-    "\n\u009e\u0003\u0002\u0002\u0002\f\u00ad\u0003\u0002\u0002\u0002\u000e",
-    "\u00bf\u0003\u0002\u0002\u0002\u0010\u00d4\u0003\u0002\u0002\u0002\u0012",
-    "\u00d6\u0003\u0002\u0002\u0002\u0014\u00d9\u0003\u0002\u0002\u0002\u0016",
-    "\u00dd\u0003\u0002\u0002\u0002\u0018\u00e4\u0003\u0002\u0002\u0002\u001a",
-    "\u00e8\u0003\u0002\u0002\u0002\u001c\u00ee\u0003\u0002\u0002\u0002\u001e",
-    "\u00fc\u0003\u0002\u0002\u0002 \u0101\u0003\u0002\u0002\u0002\"\u011a",
-    "\u0003\u0002\u0002\u0002$\u011c\u0003\u0002\u0002\u0002&\u0126\u0003",
-    "\u0002\u0002\u0002(\u0129\u0003\u0002\u0002\u0002*\u012c\u0003\u0002",
-    "\u0002\u0002,\u0130\u0003\u0002\u0002\u0002.\u0135\u0003\u0002\u0002",
-    "\u00020\u0140\u0003\u0002\u0002\u000227\u0005\u0004\u0003\u000234\u0007",
-    "\u0003\u0002\u000246\u0005\u0004\u0003\u000253\u0003\u0002\u0002\u0002",
-    "69\u0003\u0002\u0002\u000275\u0003\u0002\u0002\u000278\u0003\u0002\u0002",
-    "\u00028;\u0003\u0002\u0002\u000297\u0003\u0002\u0002\u0002:<\u0007\u0003",
-    "\u0002\u0002;:\u0003\u0002\u0002\u0002;<\u0003\u0002\u0002\u0002<=\u0003",
-    "\u0002\u0002\u0002=>\u0007\u0002\u0002\u0003>\u0003\u0003\u0002\u0002",
-    "\u0002?@\t\u0002\u0002\u0002@A\u00050\u0019\u0002AB\t\u0003\u0002\u0002",
-    "BC\u0005$\u0013\u0002Ci\u0003\u0002\u0002\u0002DE\t\u0002\u0002\u0002",
-    "Ei\u0005$\u0013\u0002FG\u00050\u0019\u0002GH\t\u0003\u0002\u0002HI\u0005",
-    "$\u0013\u0002Ii\u0003\u0002\u0002\u0002Ji\u0005\b\u0005\u0002KL\u0005",
-    "0\u0019\u0002LM\t\u0003\u0002\u0002MN\u0005\b\u0005\u0002Ni\u0003\u0002",
-    "\u0002\u0002OP\u00050\u0019\u0002PQ\t\u0003\u0002\u0002QU\u0007\b\u0002",
-    "\u0002RT\u0005\u0006\u0004\u0002SR\u0003\u0002\u0002\u0002TW\u0003\u0002",
-    "\u0002\u0002US\u0003\u0002\u0002\u0002UV\u0003\u0002\u0002\u0002VX\u0003",
-    "\u0002\u0002\u0002WU\u0003\u0002\u0002\u0002XY\u0007\t\u0002\u0002Y",
-    "i\u0003\u0002\u0002\u0002Z[\u00050\u0019\u0002[\\\t\u0004\u0002\u0002",
-    "\\^\u00050\u0019\u0002]_\u0005\u0010\t\u0002^]\u0003\u0002\u0002\u0002",
-    "^_\u0003\u0002\u0002\u0002_a\u0003\u0002\u0002\u0002`b\u0005\u0014\u000b",
-    "\u0002a`\u0003\u0002\u0002\u0002ab\u0003\u0002\u0002\u0002bi\u0003\u0002",
-    "\u0002\u0002ce\t\u0005\u0002\u0002df\u0005\u0014\u000b\u0002ed\u0003",
-    "\u0002\u0002\u0002ef\u0003\u0002\u0002\u0002fi\u0003\u0002\u0002\u0002",
-    "gi\u0007A\u0002\u0002h?\u0003\u0002\u0002\u0002hD\u0003\u0002\u0002",
-    "\u0002hF\u0003\u0002\u0002\u0002hJ\u0003\u0002\u0002\u0002hK\u0003\u0002",
-    "\u0002\u0002hO\u0003\u0002\u0002\u0002hZ\u0003\u0002\u0002\u0002hc\u0003",
-    "\u0002\u0002\u0002hg\u0003\u0002\u0002\u0002i\u0005\u0003\u0002\u0002",
-    "\u0002jl\u0007?\u0002\u0002kj\u0003\u0002\u0002\u0002kl\u0003\u0002",
-    "\u0002\u0002lm\u0003\u0002\u0002\u0002mo\u0005\b\u0005\u0002np\u0007",
-    "\u0003\u0002\u0002on\u0003\u0002\u0002\u0002op\u0003\u0002\u0002\u0002",
-    "p\u0007\u0003\u0002\u0002\u0002qr\b\u0005\u0001\u0002r\u0087\u0005\n",
-    "\u0006\u0002s\u0087\u0005\u001c\u000f\u0002t\u0087\u0005\u001e\u0010",
-    "\u0002u\u0087\u0005\u0016\f\u0002v\u0087\u0005\u0018\r\u0002w\u0087",
-    "\u0005\u001a\u000e\u0002x\u0087\u0005 \u0011\u0002yz\u0005\u0010\t\u0002",
-    "z{\u0007\u000e\u0002\u0002{|\u0005\b\u0005\t|\u0087\u0003\u0002\u0002",
+    "\u0006\u0005\u0006\u00ad\n\u0006\u0003\u0007\u0003\u0007\u0005\u0007",
+    "\u00b1\n\u0007\u0003\b\u0003\b\u0005\b\u00b5\n\b\u0003\b\u0003\b\u0003",
+    "\b\u0003\b\u0005\b\u00bb\n\b\u0003\b\u0003\b\u0003\b\u0003\b\u0003\b",
+    "\u0003\b\u0005\b\u00c3\n\b\u0003\t\u0003\t\u0003\t\u0003\t\u0003\t\u0003",
+    "\t\u0005\t\u00cb\n\t\u0003\t\u0003\t\u0003\t\u0003\t\u0005\t\u00d1\n",
+    "\t\u0003\t\u0003\t\u0003\t\u0005\t\u00d6\n\t\u0005\t\u00d8\n\t\u0003",
+    "\n\u0003\n\u0003\n\u0003\u000b\u0003\u000b\u0003\u000b\u0003\f\u0005",
+    "\f\u00e1\n\f\u0003\f\u0003\f\u0005\f\u00e5\n\f\u0003\r\u0005\r\u00e8",
+    "\n\r\u0003\r\u0003\r\u0003\u000e\u0003\u000e\u0003\u000e\u0005\u000e",
+    "\u00ef\n\u000e\u0003\u000f\u0005\u000f\u00f2\n\u000f\u0003\u000f\u0003",
+    "\u000f\u0003\u000f\u0003\u000f\u0005\u000f\u00f8\n\u000f\u0003\u000f",
+    "\u0005\u000f\u00fb\n\u000f\u0003\u000f\u0005\u000f\u00fe\n\u000f\u0003",
+    "\u0010\u0003\u0010\u0003\u0010\u0005\u0010\u0103\n\u0010\u0003\u0011",
+    "\u0003\u0011\u0003\u0011\u0007\u0011\u0108\n\u0011\f\u0011\u000e\u0011",
+    "\u010b\u000b\u0011\u0003\u0012\u0003\u0012\u0003\u0012\u0003\u0012\u0003",
+    "\u0012\u0003\u0012\u0003\u0012\u0005\u0012\u0114\n\u0012\u0003\u0012",
+    "\u0005\u0012\u0117\n\u0012\u0003\u0012\u0003\u0012\u0005\u0012\u011b",
+    "\n\u0012\u0003\u0012\u0005\u0012\u011e\n\u0012\u0003\u0013\u0003\u0013",
+    "\u0005\u0013\u0122\n\u0013\u0003\u0013\u0005\u0013\u0125\n\u0013\u0003",
+    "\u0013\u0005\u0013\u0128\n\u0013\u0003\u0014\u0003\u0014\u0003\u0014",
+    "\u0003\u0015\u0003\u0015\u0003\u0015\u0003\u0016\u0003\u0016\u0003\u0016",
+    "\u0003\u0017\u0005\u0017\u0134\n\u0017\u0003\u0017\u0003\u0017\u0003",
+    "\u0017\u0003\u0018\u0003\u0018\u0003\u0019\u0003\u0019\u0003\u0019\u0003",
+    "\u0019\u0005\u0019\u013f\n\u0019\u0003\u0019\u0003\u0019\u0003\u0019",
+    "\u0005\u0019\u0144\n\u0019\u0003\u0019\u0002\u0003\b\u001a\u0002\u0004",
+    "\u0006\b\n\f\u000e\u0010\u0012\u0014\u0016\u0018\u001a\u001c\u001e ",
+    "\"$&(*,.0\u0002\u0017\u0003\u0002\u0004\u0005\u0003\u0002\u0006\u0007",
+    "\u0003\u0002\n\u000b\u0003\u0002\f\r\u0003\u0002\u0014\u0015\u0003\u0002",
+    "\u0010\u0012\u0003\u0002\u0016\u0017\u0003\u0002\u0019\u001e\u0003\u0002",
+    "\u001f \u0003\u0002!\"\u0003\u0002#$\u0003\u0002%&\u0003\u0002\'(\u0003",
+    "\u0002)*\u0003\u0002+,\u0003\u0002-/\u0003\u000202\u0003\u000234\u0003",
+    "\u000256\u0003\u000278\u0004\u0002\u0016\u0016:;\u0002\u0175\u00022",
+    "\u0003\u0002\u0002\u0002\u0004h\u0003\u0002\u0002\u0002\u0006k\u0003",
+    "\u0002\u0002\u0002\b\u0086\u0003\u0002\u0002\u0002\n\u009e\u0003\u0002",
+    "\u0002\u0002\f\u00b0\u0003\u0002\u0002\u0002\u000e\u00c2\u0003\u0002",
+    "\u0002\u0002\u0010\u00d7\u0003\u0002\u0002\u0002\u0012\u00d9\u0003\u0002",
+    "\u0002\u0002\u0014\u00dc\u0003\u0002\u0002\u0002\u0016\u00e0\u0003\u0002",
+    "\u0002\u0002\u0018\u00e7\u0003\u0002\u0002\u0002\u001a\u00eb\u0003\u0002",
+    "\u0002\u0002\u001c\u00f1\u0003\u0002\u0002\u0002\u001e\u00ff\u0003\u0002",
+    "\u0002\u0002 \u0104\u0003\u0002\u0002\u0002\"\u011d\u0003\u0002\u0002",
+    "\u0002$\u011f\u0003\u0002\u0002\u0002&\u0129\u0003\u0002\u0002\u0002",
+    "(\u012c\u0003\u0002\u0002\u0002*\u012f\u0003\u0002\u0002\u0002,\u0133",
+    "\u0003\u0002\u0002\u0002.\u0138\u0003\u0002\u0002\u00020\u0143\u0003",
+    "\u0002\u0002\u000227\u0005\u0004\u0003\u000234\u0007\u0003\u0002\u0002",
+    "46\u0005\u0004\u0003\u000253\u0003\u0002\u0002\u000269\u0003\u0002\u0002",
+    "\u000275\u0003\u0002\u0002\u000278\u0003\u0002\u0002\u00028;\u0003\u0002",
+    "\u0002\u000297\u0003\u0002\u0002\u0002:<\u0007\u0003\u0002\u0002;:\u0003",
+    "\u0002\u0002\u0002;<\u0003\u0002\u0002\u0002<=\u0003\u0002\u0002\u0002",
+    "=>\u0007\u0002\u0002\u0003>\u0003\u0003\u0002\u0002\u0002?@\t\u0002",
+    "\u0002\u0002@A\u00050\u0019\u0002AB\t\u0003\u0002\u0002BC\u0005$\u0013",
+    "\u0002Ci\u0003\u0002\u0002\u0002DE\t\u0002\u0002\u0002Ei\u0005$\u0013",
+    "\u0002FG\u00050\u0019\u0002GH\t\u0003\u0002\u0002HI\u0005$\u0013\u0002",
+    "Ii\u0003\u0002\u0002\u0002Ji\u0005\b\u0005\u0002KL\u00050\u0019\u0002",
+    "LM\t\u0003\u0002\u0002MN\u0005\b\u0005\u0002Ni\u0003\u0002\u0002\u0002",
+    "OP\u00050\u0019\u0002PQ\t\u0003\u0002\u0002QU\u0007\b\u0002\u0002RT",
+    "\u0005\u0006\u0004\u0002SR\u0003\u0002\u0002\u0002TW\u0003\u0002\u0002",
+    "\u0002US\u0003\u0002\u0002\u0002UV\u0003\u0002\u0002\u0002VX\u0003\u0002",
+    "\u0002\u0002WU\u0003\u0002\u0002\u0002XY\u0007\t\u0002\u0002Yi\u0003",
+    "\u0002\u0002\u0002Z[\u00050\u0019\u0002[\\\t\u0004\u0002\u0002\\^\u0005",
+    "0\u0019\u0002]_\u0005\u0010\t\u0002^]\u0003\u0002\u0002\u0002^_\u0003",
+    "\u0002\u0002\u0002_a\u0003\u0002\u0002\u0002`b\u0005\u0014\u000b\u0002",
+    "a`\u0003\u0002\u0002\u0002ab\u0003\u0002\u0002\u0002bi\u0003\u0002\u0002",
+    "\u0002ce\t\u0005\u0002\u0002df\u0005\u0014\u000b\u0002ed\u0003\u0002",
+    "\u0002\u0002ef\u0003\u0002\u0002\u0002fi\u0003\u0002\u0002\u0002gi\u0007",
+    "A\u0002\u0002h?\u0003\u0002\u0002\u0002hD\u0003\u0002\u0002\u0002hF",
+    "\u0003\u0002\u0002\u0002hJ\u0003\u0002\u0002\u0002hK\u0003\u0002\u0002",
+    "\u0002hO\u0003\u0002\u0002\u0002hZ\u0003\u0002\u0002\u0002hc\u0003\u0002",
+    "\u0002\u0002hg\u0003\u0002\u0002\u0002i\u0005\u0003\u0002\u0002\u0002",
+    "jl\u0007?\u0002\u0002kj\u0003\u0002\u0002\u0002kl\u0003\u0002\u0002",
+    "\u0002lm\u0003\u0002\u0002\u0002mo\u0005\b\u0005\u0002np\u0007\u0003",
+    "\u0002\u0002on\u0003\u0002\u0002\u0002op\u0003\u0002\u0002\u0002p\u0007",
+    "\u0003\u0002\u0002\u0002qr\b\u0005\u0001\u0002r\u0087\u0005\n\u0006",
+    "\u0002s\u0087\u0005\u001c\u000f\u0002t\u0087\u0005\u001e\u0010\u0002",
+    "u\u0087\u0005\u0016\f\u0002v\u0087\u0005\u0018\r\u0002w\u0087\u0005",
+    "\u001a\u000e\u0002x\u0087\u0005 \u0011\u0002yz\u0005\u0010\t\u0002z",
+    "{\u0007\u000e\u0002\u0002{|\u0005\b\u0005\t|\u0087\u0003\u0002\u0002",
     "\u0002}~\u0007B\u0002\u0002~\u007f\u0007\u000f\u0002\u0002\u007f\u0087",
     "\u0005\b\u0005\b\u0080\u0081\u0007>\u0002\u0002\u0081\u0082\u0007\u0013",
     "\u0002\u0002\u0082\u0087\u0007>\u0002\u0002\u0083\u0084\t\u0006\u0002",
@@ -132,106 +133,108 @@ const serializedATN = ["\u0003\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786",
     "\u0002\u009c\u009a\u0003\u0002\u0002\u0002\u009d\u009f\u00050\u0019",
     "\u0002\u009e\u009d\u0003\u0002\u0002\u0002\u009e\u009f\u0003\u0002\u0002",
     "\u0002\u009f\u00a0\u0003\u0002\u0002\u0002\u00a0\u00a1\t\b\u0002\u0002",
-    "\u00a1\u00a3\u0005\f\u0007\u0002\u00a2\u00a4\u0007\u0018\u0002\u0002",
-    "\u00a3\u00a2\u0003\u0002\u0002\u0002\u00a3\u00a4\u0003\u0002\u0002\u0002",
-    "\u00a4\u00a6\u0003\u0002\u0002\u0002\u00a5\u00a7\u0005\u000e\b\u0002",
-    "\u00a6\u00a5\u0003\u0002\u0002\u0002\u00a6\u00a7\u0003\u0002\u0002\u0002",
-    "\u00a7\u00a9\u0003\u0002\u0002\u0002\u00a8\u00aa\u0005\u0012\n\u0002",
+    "\u00a1\u00a6\u0005\f\u0007\u0002\u00a2\u00a4\u0007\u0018\u0002\u0002",
+    "\u00a3\u00a5\u00050\u0019\u0002\u00a4\u00a3\u0003\u0002\u0002\u0002",
+    "\u00a4\u00a5\u0003\u0002\u0002\u0002\u00a5\u00a7\u0003\u0002\u0002\u0002",
+    "\u00a6\u00a2\u0003\u0002\u0002\u0002\u00a6\u00a7\u0003\u0002\u0002\u0002",
+    "\u00a7\u00a9\u0003\u0002\u0002\u0002\u00a8\u00aa\u0005\u000e\b\u0002",
     "\u00a9\u00a8\u0003\u0002\u0002\u0002\u00a9\u00aa\u0003\u0002\u0002\u0002",
-    "\u00aa\u000b\u0003\u0002\u0002\u0002\u00ab\u00ae\u00050\u0019\u0002",
-    "\u00ac\u00ae\u0007\u0012\u0002\u0002\u00ad\u00ab\u0003\u0002\u0002\u0002",
-    "\u00ad\u00ac\u0003\u0002\u0002\u0002\u00ae\r\u0003\u0002\u0002\u0002",
-    "\u00af\u00b1\t\t\u0002\u0002\u00b0\u00b2\u00050\u0019\u0002\u00b1\u00b0",
-    "\u0003\u0002\u0002\u0002\u00b1\u00b2\u0003\u0002\u0002\u0002\u00b2\u00c0",
-    "\u0003\u0002\u0002\u0002\u00b3\u00b4\t\n\u0002\u0002\u00b4\u00b7\u0005",
-    "0\u0019\u0002\u00b5\u00b6\t\u000b\u0002\u0002\u00b6\u00b8\u00050\u0019",
-    "\u0002\u00b7\u00b5\u0003\u0002\u0002\u0002\u00b7\u00b8\u0003\u0002\u0002",
-    "\u0002\u00b8\u00c0\u0003\u0002\u0002\u0002\u00b9\u00ba\t\u000b\u0002",
-    "\u0002\u00ba\u00bb\u00050\u0019\u0002\u00bb\u00bc\t\n\u0002\u0002\u00bc",
-    "\u00bd\u00050\u0019\u0002\u00bd\u00c0\u0003\u0002\u0002\u0002\u00be",
-    "\u00c0\u0005\u0010\t\u0002\u00bf\u00af\u0003\u0002\u0002\u0002\u00bf",
-    "\u00b3\u0003\u0002\u0002\u0002\u00bf\u00b9\u0003\u0002\u0002\u0002\u00bf",
-    "\u00be\u0003\u0002\u0002\u0002\u00c0\u000f\u0003\u0002\u0002\u0002\u00c1",
-    "\u00c2\t\f\u0002\u0002\u00c2\u00d5\u00050\u0019\u0002\u00c3\u00c4\t",
-    "\r\u0002\u0002\u00c4\u00c7\u00050\u0019\u0002\u00c5\u00c6\t\u000e\u0002",
-    "\u0002\u00c6\u00c8\u00050\u0019\u0002\u00c7\u00c5\u0003\u0002\u0002",
-    "\u0002\u00c7\u00c8\u0003\u0002\u0002\u0002\u00c8\u00d5\u0003\u0002\u0002",
-    "\u0002\u00c9\u00ca\t\u000e\u0002\u0002\u00ca\u00cd\u00050\u0019\u0002",
-    "\u00cb\u00cc\t\r\u0002\u0002\u00cc\u00ce\u00050\u0019\u0002\u00cd\u00cb",
-    "\u0003\u0002\u0002\u0002\u00cd\u00ce\u0003\u0002\u0002\u0002\u00ce\u00d5",
-    "\u0003\u0002\u0002\u0002\u00cf\u00d0\t\u000f\u0002\u0002\u00d0\u00d2",
-    "\u00050\u0019\u0002\u00d1\u00d3\t\u0006\u0002\u0002\u00d2\u00d1\u0003",
-    "\u0002\u0002\u0002\u00d2\u00d3\u0003\u0002\u0002\u0002\u00d3\u00d5\u0003",
-    "\u0002\u0002\u0002\u00d4\u00c1\u0003\u0002\u0002\u0002\u00d4\u00c3\u0003",
-    "\u0002\u0002\u0002\u00d4\u00c9\u0003\u0002\u0002\u0002\u00d4\u00cf\u0003",
-    "\u0002\u0002\u0002\u00d5\u0011\u0003\u0002\u0002\u0002\u00d6\u00d7\t",
-    "\u0010\u0002\u0002\u00d7\u00d8\u00050\u0019\u0002\u00d8\u0013\u0003",
-    "\u0002\u0002\u0002\u00d9\u00da\t\u0006\u0002\u0002\u00da\u00db\u0005",
-    "\b\u0005\u0002\u00db\u0015\u0003\u0002\u0002\u0002\u00dc\u00de\u0005",
-    "0\u0019\u0002\u00dd\u00dc\u0003\u0002\u0002\u0002\u00dd\u00de\u0003",
-    "\u0002\u0002\u0002\u00de\u00df\u0003\u0002\u0002\u0002\u00df\u00e1\t",
-    "\u0011\u0002\u0002\u00e0\u00e2\u0005\u0012\n\u0002\u00e1\u00e0\u0003",
-    "\u0002\u0002\u0002\u00e1\u00e2\u0003\u0002\u0002\u0002\u00e2\u0017\u0003",
-    "\u0002\u0002\u0002\u00e3\u00e5\u00050\u0019\u0002\u00e4\u00e3\u0003",
-    "\u0002\u0002\u0002\u00e4\u00e5\u0003\u0002\u0002\u0002\u00e5\u00e6\u0003",
-    "\u0002\u0002\u0002\u00e6\u00e7\t\u0012\u0002\u0002\u00e7\u0019\u0003",
-    "\u0002\u0002\u0002\u00e8\u00e9\u00050\u0019\u0002\u00e9\u00eb\t\u0013",
-    "\u0002\u0002\u00ea\u00ec\u0005\u0012\n\u0002\u00eb\u00ea\u0003\u0002",
-    "\u0002\u0002\u00eb\u00ec\u0003\u0002\u0002\u0002\u00ec\u001b\u0003\u0002",
-    "\u0002\u0002\u00ed\u00ef\u00050\u0019\u0002\u00ee\u00ed\u0003\u0002",
-    "\u0002\u0002\u00ee\u00ef\u0003\u0002\u0002\u0002\u00ef\u00f0\u0003\u0002",
-    "\u0002\u0002\u00f0\u00f1\t\n\u0002\u0002\u00f1\u00f4\u00050\u0019\u0002",
-    "\u00f2\u00f3\t\u0013\u0002\u0002\u00f3\u00f5\u00050\u0019\u0002\u00f4",
-    "\u00f2\u0003\u0002\u0002\u0002\u00f4\u00f5\u0003\u0002\u0002\u0002\u00f5",
-    "\u00f7\u0003\u0002\u0002\u0002\u00f6\u00f8\u0005\u0010\t\u0002\u00f7",
-    "\u00f6\u0003\u0002\u0002\u0002\u00f7\u00f8\u0003\u0002\u0002\u0002\u00f8",
-    "\u00fa\u0003\u0002\u0002\u0002\u00f9\u00fb\u0005\u0012\n\u0002\u00fa",
+    "\u00aa\u00ac\u0003\u0002\u0002\u0002\u00ab\u00ad\u0005\u0012\n\u0002",
+    "\u00ac\u00ab\u0003\u0002\u0002\u0002\u00ac\u00ad\u0003\u0002\u0002\u0002",
+    "\u00ad\u000b\u0003\u0002\u0002\u0002\u00ae\u00b1\u00050\u0019\u0002",
+    "\u00af\u00b1\u0007\u0012\u0002\u0002\u00b0\u00ae\u0003\u0002\u0002\u0002",
+    "\u00b0\u00af\u0003\u0002\u0002\u0002\u00b1\r\u0003\u0002\u0002\u0002",
+    "\u00b2\u00b4\t\t\u0002\u0002\u00b3\u00b5\u00050\u0019\u0002\u00b4\u00b3",
+    "\u0003\u0002\u0002\u0002\u00b4\u00b5\u0003\u0002\u0002\u0002\u00b5\u00c3",
+    "\u0003\u0002\u0002\u0002\u00b6\u00b7\t\n\u0002\u0002\u00b7\u00ba\u0005",
+    "0\u0019\u0002\u00b8\u00b9\t\u000b\u0002\u0002\u00b9\u00bb\u00050\u0019",
+    "\u0002\u00ba\u00b8\u0003\u0002\u0002\u0002\u00ba\u00bb\u0003\u0002\u0002",
+    "\u0002\u00bb\u00c3\u0003\u0002\u0002\u0002\u00bc\u00bd\t\u000b\u0002",
+    "\u0002\u00bd\u00be\u00050\u0019\u0002\u00be\u00bf\t\n\u0002\u0002\u00bf",
+    "\u00c0\u00050\u0019\u0002\u00c0\u00c3\u0003\u0002\u0002\u0002\u00c1",
+    "\u00c3\u0005\u0010\t\u0002\u00c2\u00b2\u0003\u0002\u0002\u0002\u00c2",
+    "\u00b6\u0003\u0002\u0002\u0002\u00c2\u00bc\u0003\u0002\u0002\u0002\u00c2",
+    "\u00c1\u0003\u0002\u0002\u0002\u00c3\u000f\u0003\u0002\u0002\u0002\u00c4",
+    "\u00c5\t\f\u0002\u0002\u00c5\u00d8\u00050\u0019\u0002\u00c6\u00c7\t",
+    "\r\u0002\u0002\u00c7\u00ca\u00050\u0019\u0002\u00c8\u00c9\t\u000e\u0002",
+    "\u0002\u00c9\u00cb\u00050\u0019\u0002\u00ca\u00c8\u0003\u0002\u0002",
+    "\u0002\u00ca\u00cb\u0003\u0002\u0002\u0002\u00cb\u00d8\u0003\u0002\u0002",
+    "\u0002\u00cc\u00cd\t\u000e\u0002\u0002\u00cd\u00d0\u00050\u0019\u0002",
+    "\u00ce\u00cf\t\r\u0002\u0002\u00cf\u00d1\u00050\u0019\u0002\u00d0\u00ce",
+    "\u0003\u0002\u0002\u0002\u00d0\u00d1\u0003\u0002\u0002\u0002\u00d1\u00d8",
+    "\u0003\u0002\u0002\u0002\u00d2\u00d3\t\u000f\u0002\u0002\u00d3\u00d5",
+    "\u00050\u0019\u0002\u00d4\u00d6\t\u0006\u0002\u0002\u00d5\u00d4\u0003",
+    "\u0002\u0002\u0002\u00d5\u00d6\u0003\u0002\u0002\u0002\u00d6\u00d8\u0003",
+    "\u0002\u0002\u0002\u00d7\u00c4\u0003\u0002\u0002\u0002\u00d7\u00c6\u0003",
+    "\u0002\u0002\u0002\u00d7\u00cc\u0003\u0002\u0002\u0002\u00d7\u00d2\u0003",
+    "\u0002\u0002\u0002\u00d8\u0011\u0003\u0002\u0002\u0002\u00d9\u00da\t",
+    "\u0010\u0002\u0002\u00da\u00db\u00050\u0019\u0002\u00db\u0013\u0003",
+    "\u0002\u0002\u0002\u00dc\u00dd\t\u0006\u0002\u0002\u00dd\u00de\u0005",
+    "\b\u0005\u0002\u00de\u0015\u0003\u0002\u0002\u0002\u00df\u00e1\u0005",
+    "0\u0019\u0002\u00e0\u00df\u0003\u0002\u0002\u0002\u00e0\u00e1\u0003",
+    "\u0002\u0002\u0002\u00e1\u00e2\u0003\u0002\u0002\u0002\u00e2\u00e4\t",
+    "\u0011\u0002\u0002\u00e3\u00e5\u0005\u0012\n\u0002\u00e4\u00e3\u0003",
+    "\u0002\u0002\u0002\u00e4\u00e5\u0003\u0002\u0002\u0002\u00e5\u0017\u0003",
+    "\u0002\u0002\u0002\u00e6\u00e8\u00050\u0019\u0002\u00e7\u00e6\u0003",
+    "\u0002\u0002\u0002\u00e7\u00e8\u0003\u0002\u0002\u0002\u00e8\u00e9\u0003",
+    "\u0002\u0002\u0002\u00e9\u00ea\t\u0012\u0002\u0002\u00ea\u0019\u0003",
+    "\u0002\u0002\u0002\u00eb\u00ec\u00050\u0019\u0002\u00ec\u00ee\t\u0013",
+    "\u0002\u0002\u00ed\u00ef\u0005\u0012\n\u0002\u00ee\u00ed\u0003\u0002",
+    "\u0002\u0002\u00ee\u00ef\u0003\u0002\u0002\u0002\u00ef\u001b\u0003\u0002",
+    "\u0002\u0002\u00f0\u00f2\u00050\u0019\u0002\u00f1\u00f0\u0003\u0002",
+    "\u0002\u0002\u00f1\u00f2\u0003\u0002\u0002\u0002\u00f2\u00f3\u0003\u0002",
+    "\u0002\u0002\u00f3\u00f4\t\n\u0002\u0002\u00f4\u00f7\u00050\u0019\u0002",
+    "\u00f5\u00f6\t\u0013\u0002\u0002\u00f6\u00f8\u00050\u0019\u0002\u00f7",
+    "\u00f5\u0003\u0002\u0002\u0002\u00f7\u00f8\u0003\u0002\u0002\u0002\u00f8",
+    "\u00fa\u0003\u0002\u0002\u0002\u00f9\u00fb\u0005\u0010\t\u0002\u00fa",
     "\u00f9\u0003\u0002\u0002\u0002\u00fa\u00fb\u0003\u0002\u0002\u0002\u00fb",
-    "\u001d\u0003\u0002\u0002\u0002\u00fc\u00fd\t\u0004\u0002\u0002\u00fd",
-    "\u00ff\u00050\u0019\u0002\u00fe\u0100\u0005\u0010\t\u0002\u00ff\u00fe",
-    "\u0003\u0002\u0002\u0002\u00ff\u0100\u0003\u0002\u0002\u0002\u0100\u001f",
-    "\u0003\u0002\u0002\u0002\u0101\u0102\t\u0014\u0002\u0002\u0102\u0106",
-    "\u00050\u0019\u0002\u0103\u0105\u0005\"\u0012\u0002\u0104\u0103\u0003",
-    "\u0002\u0002\u0002\u0105\u0108\u0003\u0002\u0002\u0002\u0106\u0104\u0003",
-    "\u0002\u0002\u0002\u0106\u0107\u0003\u0002\u0002\u0002\u0107!\u0003",
-    "\u0002\u0002\u0002\u0108\u0106\u0003\u0002\u0002\u0002\u0109\u010a\t",
-    "\u0015\u0002\u0002\u010a\u011b\u00050\u0019\u0002\u010b\u010c\t\u000b",
-    "\u0002\u0002\u010c\u011b\u00050\u0019\u0002\u010d\u011b\t\u0010\u0002",
-    "\u0002\u010e\u0113\u0007\b\u0002\u0002\u010f\u0111\u00050\u0019\u0002",
-    "\u0110\u010f\u0003\u0002\u0002\u0002\u0110\u0111\u0003\u0002\u0002\u0002",
-    "\u0111\u0112\u0003\u0002\u0002\u0002\u0112\u0114\t\b\u0002\u0002\u0113",
-    "\u0110\u0003\u0002\u0002\u0002\u0113\u0114\u0003\u0002\u0002\u0002\u0114",
-    "\u0117\u0003\u0002\u0002\u0002\u0115\u0116\t\u0006\u0002\u0002\u0116",
-    "\u0118\u00050\u0019\u0002\u0117\u0115\u0003\u0002\u0002\u0002\u0117",
-    "\u0118\u0003\u0002\u0002\u0002\u0118\u0119\u0003\u0002\u0002\u0002\u0119",
-    "\u011b\u0007\t\u0002\u0002\u011a\u0109\u0003\u0002\u0002\u0002\u011a",
-    "\u010b\u0003\u0002\u0002\u0002\u011a\u010d\u0003\u0002\u0002\u0002\u011a",
-    "\u010e\u0003\u0002\u0002\u0002\u011b#\u0003\u0002\u0002\u0002\u011c",
-    "\u011e\u0005(\u0015\u0002\u011d\u011f\u0005*\u0016\u0002\u011e\u011d",
-    "\u0003\u0002\u0002\u0002\u011e\u011f\u0003\u0002\u0002\u0002\u011f\u0121",
-    "\u0003\u0002\u0002\u0002\u0120\u0122\u0005,\u0017\u0002\u0121\u0120",
+    "\u00fd\u0003\u0002\u0002\u0002\u00fc\u00fe\u0005\u0012\n\u0002\u00fd",
+    "\u00fc\u0003\u0002\u0002\u0002\u00fd\u00fe\u0003\u0002\u0002\u0002\u00fe",
+    "\u001d\u0003\u0002\u0002\u0002\u00ff\u0100\t\u0004\u0002\u0002\u0100",
+    "\u0102\u00050\u0019\u0002\u0101\u0103\u0005\u0010\t\u0002\u0102\u0101",
+    "\u0003\u0002\u0002\u0002\u0102\u0103\u0003\u0002\u0002\u0002\u0103\u001f",
+    "\u0003\u0002\u0002\u0002\u0104\u0105\t\u0014\u0002\u0002\u0105\u0109",
+    "\u00050\u0019\u0002\u0106\u0108\u0005\"\u0012\u0002\u0107\u0106\u0003",
+    "\u0002\u0002\u0002\u0108\u010b\u0003\u0002\u0002\u0002\u0109\u0107\u0003",
+    "\u0002\u0002\u0002\u0109\u010a\u0003\u0002\u0002\u0002\u010a!\u0003",
+    "\u0002\u0002\u0002\u010b\u0109\u0003\u0002\u0002\u0002\u010c\u010d\t",
+    "\u0015\u0002\u0002\u010d\u011e\u00050\u0019\u0002\u010e\u010f\t\u000b",
+    "\u0002\u0002\u010f\u011e\u00050\u0019\u0002\u0110\u011e\t\u0010\u0002",
+    "\u0002\u0111\u0116\u0007\b\u0002\u0002\u0112\u0114\u00050\u0019\u0002",
+    "\u0113\u0112\u0003\u0002\u0002\u0002\u0113\u0114\u0003\u0002\u0002\u0002",
+    "\u0114\u0115\u0003\u0002\u0002\u0002\u0115\u0117\t\b\u0002\u0002\u0116",
+    "\u0113\u0003\u0002\u0002\u0002\u0116\u0117\u0003\u0002\u0002\u0002\u0117",
+    "\u011a\u0003\u0002\u0002\u0002\u0118\u0119\t\u0006\u0002\u0002\u0119",
+    "\u011b\u00050\u0019\u0002\u011a\u0118\u0003\u0002\u0002\u0002\u011a",
+    "\u011b\u0003\u0002\u0002\u0002\u011b\u011c\u0003\u0002\u0002\u0002\u011c",
+    "\u011e\u0007\t\u0002\u0002\u011d\u010c\u0003\u0002\u0002\u0002\u011d",
+    "\u010e\u0003\u0002\u0002\u0002\u011d\u0110\u0003\u0002\u0002\u0002\u011d",
+    "\u0111\u0003\u0002\u0002\u0002\u011e#\u0003\u0002\u0002\u0002\u011f",
+    "\u0121\u0005(\u0015\u0002\u0120\u0122\u0005*\u0016\u0002\u0121\u0120",
     "\u0003\u0002\u0002\u0002\u0121\u0122\u0003\u0002\u0002\u0002\u0122\u0124",
-    "\u0003\u0002\u0002\u0002\u0123\u0125\u0005.\u0018\u0002\u0124\u0123",
-    "\u0003\u0002\u0002\u0002\u0124\u0125\u0003\u0002\u0002\u0002\u0125%",
-    "\u0003\u0002\u0002\u0002\u0126\u0127\u00050\u0019\u0002\u0127\u0128",
-    "\t\u0003\u0002\u0002\u0128\'\u0003\u0002\u0002\u0002\u0129\u012a\u0005",
-    "0\u0019\u0002\u012a\u012b\u0007\'\u0002\u0002\u012b)\u0003\u0002\u0002",
-    "\u0002\u012c\u012d\u00050\u0019\u0002\u012d\u012e\u0007\u0016\u0002",
-    "\u0002\u012e+\u0003\u0002\u0002\u0002\u012f\u0131\t\u0006\u0002\u0002",
-    "\u0130\u012f\u0003\u0002\u0002\u0002\u0130\u0131\u0003\u0002\u0002\u0002",
-    "\u0131\u0132\u0003\u0002\u0002\u0002\u0132\u0133\u00079\u0002\u0002",
-    "\u0133\u0134\u00050\u0019\u0002\u0134-\u0003\u0002\u0002\u0002\u0135",
-    "\u0136\t\u0016\u0002\u0002\u0136/\u0003\u0002\u0002\u0002\u0137\u0141",
-    "\u0007>\u0002\u0002\u0138\u0141\u0007B\u0002\u0002\u0139\u013b\u0007",
-    "<\u0002\u0002\u013a\u013c\u0007?\u0002\u0002\u013b\u013a\u0003\u0002",
-    "\u0002\u0002\u013b\u013c\u0003\u0002\u0002\u0002\u013c\u013d\u0003\u0002",
-    "\u0002\u0002\u013d\u013e\u0005\b\u0005\u0002\u013e\u013f\u0007=\u0002",
-    "\u0002\u013f\u0141\u0003\u0002\u0002\u0002\u0140\u0137\u0003\u0002\u0002",
-    "\u0002\u0140\u0138\u0003\u0002\u0002\u0002\u0140\u0139\u0003\u0002\u0002",
-    "\u0002\u01411\u0003\u0002\u0002\u000207;U^aehko\u0086\u0091\u0095\u0098",
-    "\u009a\u009e\u00a3\u00a6\u00a9\u00ad\u00b1\u00b7\u00bf\u00c7\u00cd\u00d2",
-    "\u00d4\u00dd\u00e1\u00e4\u00eb\u00ee\u00f4\u00f7\u00fa\u00ff\u0106\u0110",
-    "\u0113\u0117\u011a\u011e\u0121\u0124\u0130\u013b\u0140"].join("");
+    "\u0003\u0002\u0002\u0002\u0123\u0125\u0005,\u0017\u0002\u0124\u0123",
+    "\u0003\u0002\u0002\u0002\u0124\u0125\u0003\u0002\u0002\u0002\u0125\u0127",
+    "\u0003\u0002\u0002\u0002\u0126\u0128\u0005.\u0018\u0002\u0127\u0126",
+    "\u0003\u0002\u0002\u0002\u0127\u0128\u0003\u0002\u0002\u0002\u0128%",
+    "\u0003\u0002\u0002\u0002\u0129\u012a\u00050\u0019\u0002\u012a\u012b",
+    "\t\u0003\u0002\u0002\u012b\'\u0003\u0002\u0002\u0002\u012c\u012d\u0005",
+    "0\u0019\u0002\u012d\u012e\u0007\'\u0002\u0002\u012e)\u0003\u0002\u0002",
+    "\u0002\u012f\u0130\u00050\u0019\u0002\u0130\u0131\u0007\u0016\u0002",
+    "\u0002\u0131+\u0003\u0002\u0002\u0002\u0132\u0134\t\u0006\u0002\u0002",
+    "\u0133\u0132\u0003\u0002\u0002\u0002\u0133\u0134\u0003\u0002\u0002\u0002",
+    "\u0134\u0135\u0003\u0002\u0002\u0002\u0135\u0136\u00079\u0002\u0002",
+    "\u0136\u0137\u00050\u0019\u0002\u0137-\u0003\u0002\u0002\u0002\u0138",
+    "\u0139\t\u0016\u0002\u0002\u0139/\u0003\u0002\u0002\u0002\u013a\u0144",
+    "\u0007>\u0002\u0002\u013b\u0144\u0007B\u0002\u0002\u013c\u013e\u0007",
+    "<\u0002\u0002\u013d\u013f\u0007?\u0002\u0002\u013e\u013d\u0003\u0002",
+    "\u0002\u0002\u013e\u013f\u0003\u0002\u0002\u0002\u013f\u0140\u0003\u0002",
+    "\u0002\u0002\u0140\u0141\u0005\b\u0005\u0002\u0141\u0142\u0007=\u0002",
+    "\u0002\u0142\u0144\u0003\u0002\u0002\u0002\u0143\u013a\u0003\u0002\u0002",
+    "\u0002\u0143\u013b\u0003\u0002\u0002\u0002\u0143\u013c\u0003\u0002\u0002",
+    "\u0002\u01441\u0003\u0002\u0002\u000217;U^aehko\u0086\u0091\u0095\u0098",
+    "\u009a\u009e\u00a4\u00a6\u00a9\u00ac\u00b0\u00b4\u00ba\u00c2\u00ca\u00d0",
+    "\u00d5\u00d7\u00e0\u00e4\u00e7\u00ee\u00f1\u00f7\u00fa\u00fd\u0102\u0109",
+    "\u0113\u0116\u011a\u011d\u0121\u0124\u0127\u0133\u013e\u0143"].join("");
 
 
 const atn = new antlr4.atn.ATNDeserializer().deserialize(serializedATN);
@@ -872,20 +875,20 @@ export default class R2Parser extends antlr4.Parser {
 
 	        this.state = 159;
 	        localctx.t2 = this.dieFacetsTerm();
-	        this.state = 161;
-	        this._errHandler.sync(this);
-	        var la_ = this._interp.adaptivePredict(this._input,15,this._ctx);
-	        if(la_===1) {
-	            this.state = 160;
-	            localctx.excl = this.match(R2Parser.T__21);
-
-	        }
 	        this.state = 164;
 	        this._errHandler.sync(this);
 	        var la_ = this._interp.adaptivePredict(this._input,16,this._ctx);
 	        if(la_===1) {
-	            this.state = 163;
-	            this.genericRollSuffix();
+	            this.state = 160;
+	            localctx.excl = this.match(R2Parser.T__21);
+	            this.state = 162;
+	            this._errHandler.sync(this);
+	            var la_ = this._interp.adaptivePredict(this._input,15,this._ctx);
+	            if(la_===1) {
+	                this.state = 161;
+	                localctx.et = this.term();
+
+	            }
 
 	        }
 	        this.state = 167;
@@ -893,6 +896,14 @@ export default class R2Parser extends antlr4.Parser {
 	        var la_ = this._interp.adaptivePredict(this._input,17,this._ctx);
 	        if(la_===1) {
 	            this.state = 166;
+	            this.genericRollSuffix();
+
+	        }
+	        this.state = 170;
+	        this._errHandler.sync(this);
+	        var la_ = this._interp.adaptivePredict(this._input,18,this._ctx);
+	        if(la_===1) {
+	            this.state = 169;
 	            this.hitsStep();
 
 	        }
@@ -915,19 +926,19 @@ export default class R2Parser extends antlr4.Parser {
 	    let localctx = new DieFacetsTermContext(this, this._ctx, this.state);
 	    this.enterRule(localctx, 10, R2Parser.RULE_dieFacetsTerm);
 	    try {
-	        this.state = 171;
+	        this.state = 174;
 	        this._errHandler.sync(this);
 	        switch(this._input.LA(1)) {
 	        case R2Parser.T__57:
 	        case R2Parser.INT:
 	        case R2Parser.VAR:
 	            this.enterOuterAlt(localctx, 1);
-	            this.state = 169;
+	            this.state = 172;
 	            this.term();
 	            break;
 	        case R2Parser.T__15:
 	            this.enterOuterAlt(localctx, 2);
-	            this.state = 170;
+	            this.state = 173;
 	            this.match(R2Parser.T__15);
 	            break;
 	        default:
@@ -953,7 +964,7 @@ export default class R2Parser extends antlr4.Parser {
 	    this.enterRule(localctx, 12, R2Parser.RULE_genericRollSuffix);
 	    var _la = 0; // Token type
 	    try {
-	        this.state = 189;
+	        this.state = 192;
 	        this._errHandler.sync(this);
 	        switch(this._input.LA(1)) {
 	        case R2Parser.T__22:
@@ -964,7 +975,7 @@ export default class R2Parser extends antlr4.Parser {
 	        case R2Parser.T__27:
 	            localctx = new RollAndKeepSuffixContext(this, localctx);
 	            this.enterOuterAlt(localctx, 1);
-	            this.state = 173;
+	            this.state = 176;
 	            localctx.op = this._input.LT(1);
 	            _la = this._input.LA(1);
 	            if(!((((_la) & ~0x1f) == 0 && ((1 << _la) & ((1 << R2Parser.T__22) | (1 << R2Parser.T__23) | (1 << R2Parser.T__24) | (1 << R2Parser.T__25) | (1 << R2Parser.T__26) | (1 << R2Parser.T__27))) !== 0))) {
@@ -974,11 +985,11 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 175;
+	            this.state = 178;
 	            this._errHandler.sync(this);
-	            var la_ = this._interp.adaptivePredict(this._input,19,this._ctx);
+	            var la_ = this._interp.adaptivePredict(this._input,20,this._ctx);
 	            if(la_===1) {
-	                this.state = 174;
+	                this.state = 177;
 	                localctx.n = this.term();
 
 	            }
@@ -987,7 +998,7 @@ export default class R2Parser extends antlr4.Parser {
 	        case R2Parser.T__29:
 	            localctx = new SuccessOrFailSuffix1Context(this, localctx);
 	            this.enterOuterAlt(localctx, 2);
-	            this.state = 177;
+	            this.state = 180;
 	            localctx.sop = this._input.LT(1);
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__28 || _la===R2Parser.T__29)) {
@@ -997,13 +1008,13 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 178;
-	            localctx.sn = this.term();
 	            this.state = 181;
+	            localctx.sn = this.term();
+	            this.state = 184;
 	            this._errHandler.sync(this);
-	            var la_ = this._interp.adaptivePredict(this._input,20,this._ctx);
+	            var la_ = this._interp.adaptivePredict(this._input,21,this._ctx);
 	            if(la_===1) {
-	                this.state = 179;
+	                this.state = 182;
 	                localctx.fop = this._input.LT(1);
 	                _la = this._input.LA(1);
 	                if(!(_la===R2Parser.T__30 || _la===R2Parser.T__31)) {
@@ -1013,7 +1024,7 @@ export default class R2Parser extends antlr4.Parser {
 	                	this._errHandler.reportMatch(this);
 	                    this.consume();
 	                }
-	                this.state = 180;
+	                this.state = 183;
 	                localctx.fn = this.term();
 
 	            }
@@ -1022,7 +1033,7 @@ export default class R2Parser extends antlr4.Parser {
 	        case R2Parser.T__31:
 	            localctx = new SuccessOrFailSuffix2Context(this, localctx);
 	            this.enterOuterAlt(localctx, 3);
-	            this.state = 183;
+	            this.state = 186;
 	            localctx.fop = this._input.LT(1);
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__30 || _la===R2Parser.T__31)) {
@@ -1032,9 +1043,9 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 184;
+	            this.state = 187;
 	            localctx.fn = this.term();
-	            this.state = 185;
+	            this.state = 188;
 	            localctx.sop = this._input.LT(1);
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__28 || _la===R2Parser.T__29)) {
@@ -1044,7 +1055,7 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 186;
+	            this.state = 189;
 	            localctx.sn = this.term();
 	            break;
 	        case R2Parser.T__32:
@@ -1057,7 +1068,7 @@ export default class R2Parser extends antlr4.Parser {
 	        case R2Parser.T__39:
 	            localctx = new TargetNumberAndRaiseStepSuffixContext(this, localctx);
 	            this.enterOuterAlt(localctx, 4);
-	            this.state = 188;
+	            this.state = 191;
 	            this.targetNumberAndRaiseStep();
 	            break;
 	        default:
@@ -1083,13 +1094,13 @@ export default class R2Parser extends antlr4.Parser {
 	    this.enterRule(localctx, 14, R2Parser.RULE_targetNumberAndRaiseStep);
 	    var _la = 0; // Token type
 	    try {
-	        this.state = 210;
+	        this.state = 213;
 	        this._errHandler.sync(this);
 	        switch(this._input.LA(1)) {
 	        case R2Parser.T__32:
 	        case R2Parser.T__33:
 	            this.enterOuterAlt(localctx, 1);
-	            this.state = 191;
+	            this.state = 194;
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__32 || _la===R2Parser.T__33)) {
 	            this._errHandler.recoverInline(this);
@@ -1098,13 +1109,13 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 192;
+	            this.state = 195;
 	            localctx.tnr = this.term();
 	            break;
 	        case R2Parser.T__34:
 	        case R2Parser.T__35:
 	            this.enterOuterAlt(localctx, 2);
-	            this.state = 193;
+	            this.state = 196;
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__34 || _la===R2Parser.T__35)) {
 	            this._errHandler.recoverInline(this);
@@ -1113,13 +1124,13 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 194;
-	            localctx.tt = this.term();
 	            this.state = 197;
+	            localctx.tt = this.term();
+	            this.state = 200;
 	            this._errHandler.sync(this);
-	            var la_ = this._interp.adaptivePredict(this._input,22,this._ctx);
+	            var la_ = this._interp.adaptivePredict(this._input,23,this._ctx);
 	            if(la_===1) {
-	                this.state = 195;
+	                this.state = 198;
 	                _la = this._input.LA(1);
 	                if(!(_la===R2Parser.T__36 || _la===R2Parser.T__37)) {
 	                this._errHandler.recoverInline(this);
@@ -1128,7 +1139,7 @@ export default class R2Parser extends antlr4.Parser {
 	                	this._errHandler.reportMatch(this);
 	                    this.consume();
 	                }
-	                this.state = 196;
+	                this.state = 199;
 	                localctx.tr = this.term();
 
 	            }
@@ -1136,7 +1147,7 @@ export default class R2Parser extends antlr4.Parser {
 	        case R2Parser.T__36:
 	        case R2Parser.T__37:
 	            this.enterOuterAlt(localctx, 3);
-	            this.state = 199;
+	            this.state = 202;
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__36 || _la===R2Parser.T__37)) {
 	            this._errHandler.recoverInline(this);
@@ -1145,13 +1156,13 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 200;
-	            localctx.tr = this.term();
 	            this.state = 203;
+	            localctx.tr = this.term();
+	            this.state = 206;
 	            this._errHandler.sync(this);
-	            var la_ = this._interp.adaptivePredict(this._input,23,this._ctx);
+	            var la_ = this._interp.adaptivePredict(this._input,24,this._ctx);
 	            if(la_===1) {
-	                this.state = 201;
+	                this.state = 204;
 	                _la = this._input.LA(1);
 	                if(!(_la===R2Parser.T__34 || _la===R2Parser.T__35)) {
 	                this._errHandler.recoverInline(this);
@@ -1160,7 +1171,7 @@ export default class R2Parser extends antlr4.Parser {
 	                	this._errHandler.reportMatch(this);
 	                    this.consume();
 	                }
-	                this.state = 202;
+	                this.state = 205;
 	                localctx.tt = this.term();
 
 	            }
@@ -1168,7 +1179,7 @@ export default class R2Parser extends antlr4.Parser {
 	        case R2Parser.T__38:
 	        case R2Parser.T__39:
 	            this.enterOuterAlt(localctx, 4);
-	            this.state = 205;
+	            this.state = 208;
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__38 || _la===R2Parser.T__39)) {
 	            this._errHandler.recoverInline(this);
@@ -1177,13 +1188,13 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 206;
+	            this.state = 209;
 	            localctx.tgtn = this.term();
-	            this.state = 208;
+	            this.state = 211;
 	            this._errHandler.sync(this);
-	            var la_ = this._interp.adaptivePredict(this._input,24,this._ctx);
+	            var la_ = this._interp.adaptivePredict(this._input,25,this._ctx);
 	            if(la_===1) {
-	                this.state = 207;
+	                this.state = 210;
 	                _la = this._input.LA(1);
 	                if(!(_la===R2Parser.T__17 || _la===R2Parser.T__18)) {
 	                this._errHandler.recoverInline(this);
@@ -1219,7 +1230,7 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 212;
+	        this.state = 215;
 	        _la = this._input.LA(1);
 	        if(!(_la===R2Parser.T__40 || _la===R2Parser.T__41)) {
 	        this._errHandler.recoverInline(this);
@@ -1228,7 +1239,7 @@ export default class R2Parser extends antlr4.Parser {
 	        	this._errHandler.reportMatch(this);
 	            this.consume();
 	        }
-	        this.state = 213;
+	        this.state = 216;
 	        localctx.hn = this.term();
 	    } catch (re) {
 	    	if(re instanceof antlr4.error.RecognitionException) {
@@ -1251,7 +1262,7 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 215;
+	        this.state = 218;
 	        localctx.op = this._input.LT(1);
 	        _la = this._input.LA(1);
 	        if(!(_la===R2Parser.T__17 || _la===R2Parser.T__18)) {
@@ -1261,7 +1272,7 @@ export default class R2Parser extends antlr4.Parser {
 	        	this._errHandler.reportMatch(this);
 	            this.consume();
 	        }
-	        this.state = 216;
+	        this.state = 219;
 	        localctx.em = this.expression(0);
 	    } catch (re) {
 	    	if(re instanceof antlr4.error.RecognitionException) {
@@ -1284,15 +1295,15 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 219;
+	        this.state = 222;
 	        this._errHandler.sync(this);
 	        _la = this._input.LA(1);
 	        if(((((_la - 58)) & ~0x1f) == 0 && ((1 << (_la - 58)) & ((1 << (R2Parser.T__57 - 58)) | (1 << (R2Parser.INT - 58)) | (1 << (R2Parser.VAR - 58)))) !== 0)) {
-	            this.state = 218;
+	            this.state = 221;
 	            localctx.t = this.term();
 	        }
 
-	        this.state = 221;
+	        this.state = 224;
 	        _la = this._input.LA(1);
 	        if(!(((((_la - 43)) & ~0x1f) == 0 && ((1 << (_la - 43)) & ((1 << (R2Parser.T__42 - 43)) | (1 << (R2Parser.T__43 - 43)) | (1 << (R2Parser.T__44 - 43)))) !== 0))) {
 	        this._errHandler.recoverInline(this);
@@ -1301,11 +1312,11 @@ export default class R2Parser extends antlr4.Parser {
 	        	this._errHandler.reportMatch(this);
 	            this.consume();
 	        }
-	        this.state = 223;
+	        this.state = 226;
 	        this._errHandler.sync(this);
-	        var la_ = this._interp.adaptivePredict(this._input,27,this._ctx);
+	        var la_ = this._interp.adaptivePredict(this._input,28,this._ctx);
 	        if(la_===1) {
-	            this.state = 222;
+	            this.state = 225;
 	            this.hitsStep();
 
 	        }
@@ -1330,15 +1341,15 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 226;
+	        this.state = 229;
 	        this._errHandler.sync(this);
 	        _la = this._input.LA(1);
 	        if(((((_la - 58)) & ~0x1f) == 0 && ((1 << (_la - 58)) & ((1 << (R2Parser.T__57 - 58)) | (1 << (R2Parser.INT - 58)) | (1 << (R2Parser.VAR - 58)))) !== 0)) {
-	            this.state = 225;
+	            this.state = 228;
 	            localctx.t = this.term();
 	        }
 
-	        this.state = 228;
+	        this.state = 231;
 	        _la = this._input.LA(1);
 	        if(!(((((_la - 46)) & ~0x1f) == 0 && ((1 << (_la - 46)) & ((1 << (R2Parser.T__45 - 46)) | (1 << (R2Parser.T__46 - 46)) | (1 << (R2Parser.T__47 - 46)))) !== 0))) {
 	        this._errHandler.recoverInline(this);
@@ -1368,9 +1379,9 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 230;
+	        this.state = 233;
 	        localctx.t = this.term();
-	        this.state = 231;
+	        this.state = 234;
 	        _la = this._input.LA(1);
 	        if(!(_la===R2Parser.T__48 || _la===R2Parser.T__49)) {
 	        this._errHandler.recoverInline(this);
@@ -1379,11 +1390,11 @@ export default class R2Parser extends antlr4.Parser {
 	        	this._errHandler.reportMatch(this);
 	            this.consume();
 	        }
-	        this.state = 233;
+	        this.state = 236;
 	        this._errHandler.sync(this);
-	        var la_ = this._interp.adaptivePredict(this._input,29,this._ctx);
+	        var la_ = this._interp.adaptivePredict(this._input,30,this._ctx);
 	        if(la_===1) {
-	            this.state = 232;
+	            this.state = 235;
 	            this.hitsStep();
 
 	        }
@@ -1408,15 +1419,15 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 236;
+	        this.state = 239;
 	        this._errHandler.sync(this);
 	        _la = this._input.LA(1);
 	        if(((((_la - 58)) & ~0x1f) == 0 && ((1 << (_la - 58)) & ((1 << (R2Parser.T__57 - 58)) | (1 << (R2Parser.INT - 58)) | (1 << (R2Parser.VAR - 58)))) !== 0)) {
-	            this.state = 235;
+	            this.state = 238;
 	            localctx.t1 = this.term();
 	        }
 
-	        this.state = 238;
+	        this.state = 241;
 	        _la = this._input.LA(1);
 	        if(!(_la===R2Parser.T__28 || _la===R2Parser.T__29)) {
 	        this._errHandler.recoverInline(this);
@@ -1425,13 +1436,13 @@ export default class R2Parser extends antlr4.Parser {
 	        	this._errHandler.reportMatch(this);
 	            this.consume();
 	        }
-	        this.state = 239;
-	        localctx.t2 = this.term();
 	        this.state = 242;
+	        localctx.t2 = this.term();
+	        this.state = 245;
 	        this._errHandler.sync(this);
-	        var la_ = this._interp.adaptivePredict(this._input,31,this._ctx);
+	        var la_ = this._interp.adaptivePredict(this._input,32,this._ctx);
 	        if(la_===1) {
-	            this.state = 240;
+	            this.state = 243;
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__48 || _la===R2Parser.T__49)) {
 	            this._errHandler.recoverInline(this);
@@ -1440,16 +1451,8 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 241;
-	            localctx.t3 = this.term();
-
-	        }
-	        this.state = 245;
-	        this._errHandler.sync(this);
-	        var la_ = this._interp.adaptivePredict(this._input,32,this._ctx);
-	        if(la_===1) {
 	            this.state = 244;
-	            this.targetNumberAndRaiseStep();
+	            localctx.t3 = this.term();
 
 	        }
 	        this.state = 248;
@@ -1457,6 +1460,14 @@ export default class R2Parser extends antlr4.Parser {
 	        var la_ = this._interp.adaptivePredict(this._input,33,this._ctx);
 	        if(la_===1) {
 	            this.state = 247;
+	            this.targetNumberAndRaiseStep();
+
+	        }
+	        this.state = 251;
+	        this._errHandler.sync(this);
+	        var la_ = this._interp.adaptivePredict(this._input,34,this._ctx);
+	        if(la_===1) {
+	            this.state = 250;
 	            this.hitsStep();
 
 	        }
@@ -1481,7 +1492,7 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 250;
+	        this.state = 253;
 	        _la = this._input.LA(1);
 	        if(!(_la===R2Parser.T__7 || _la===R2Parser.T__8)) {
 	        this._errHandler.recoverInline(this);
@@ -1490,13 +1501,13 @@ export default class R2Parser extends antlr4.Parser {
 	        	this._errHandler.reportMatch(this);
 	            this.consume();
 	        }
-	        this.state = 251;
+	        this.state = 254;
 	        localctx.t1 = this.term();
-	        this.state = 253;
+	        this.state = 256;
 	        this._errHandler.sync(this);
-	        var la_ = this._interp.adaptivePredict(this._input,34,this._ctx);
+	        var la_ = this._interp.adaptivePredict(this._input,35,this._ctx);
 	        if(la_===1) {
-	            this.state = 252;
+	            this.state = 255;
 	            this.targetNumberAndRaiseStep();
 
 	        }
@@ -1521,7 +1532,7 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 255;
+	        this.state = 258;
 	        _la = this._input.LA(1);
 	        if(!(_la===R2Parser.T__50 || _la===R2Parser.T__51)) {
 	        this._errHandler.recoverInline(this);
@@ -1530,19 +1541,19 @@ export default class R2Parser extends antlr4.Parser {
 	        	this._errHandler.reportMatch(this);
 	            this.consume();
 	        }
-	        this.state = 256;
+	        this.state = 259;
 	        localctx.tp = this.term();
-	        this.state = 260;
+	        this.state = 263;
 	        this._errHandler.sync(this);
-	        var _alt = this._interp.adaptivePredict(this._input,35,this._ctx)
+	        var _alt = this._interp.adaptivePredict(this._input,36,this._ctx)
 	        while(_alt!=2 && _alt!=antlr4.atn.ATN.INVALID_ALT_NUMBER) {
 	            if(_alt===1) {
-	                this.state = 257;
+	                this.state = 260;
 	                this.swordWorldPowerRollModifier(); 
 	            }
-	            this.state = 262;
+	            this.state = 265;
 	            this._errHandler.sync(this);
-	            _alt = this._interp.adaptivePredict(this._input,35,this._ctx);
+	            _alt = this._interp.adaptivePredict(this._input,36,this._ctx);
 	        }
 
 	    } catch (re) {
@@ -1565,14 +1576,14 @@ export default class R2Parser extends antlr4.Parser {
 	    this.enterRule(localctx, 32, R2Parser.RULE_swordWorldPowerRollModifier);
 	    var _la = 0; // Token type
 	    try {
-	        this.state = 280;
+	        this.state = 283;
 	        this._errHandler.sync(this);
 	        switch(this._input.LA(1)) {
 	        case R2Parser.T__52:
 	        case R2Parser.T__53:
 	            localctx = new SwordWorldCriticalModifierContext(this, localctx);
 	            this.enterOuterAlt(localctx, 1);
-	            this.state = 263;
+	            this.state = 266;
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__52 || _la===R2Parser.T__53)) {
 	            this._errHandler.recoverInline(this);
@@ -1581,14 +1592,14 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 264;
+	            this.state = 267;
 	            localctx.tc = this.term();
 	            break;
 	        case R2Parser.T__30:
 	        case R2Parser.T__31:
 	            localctx = new SwordWorldAutoFailModifierContext(this, localctx);
 	            this.enterOuterAlt(localctx, 2);
-	            this.state = 265;
+	            this.state = 268;
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__30 || _la===R2Parser.T__31)) {
 	            this._errHandler.recoverInline(this);
@@ -1597,14 +1608,14 @@ export default class R2Parser extends antlr4.Parser {
 	            	this._errHandler.reportMatch(this);
 	                this.consume();
 	            }
-	            this.state = 266;
+	            this.state = 269;
 	            localctx.tf = this.term();
 	            break;
 	        case R2Parser.T__40:
 	        case R2Parser.T__41:
 	            localctx = new SwordWorldHumanSwordGraceModifierContext(this, localctx);
 	            this.enterOuterAlt(localctx, 3);
-	            this.state = 267;
+	            this.state = 270;
 	            localctx.dop = this._input.LT(1);
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__40 || _la===R2Parser.T__41)) {
@@ -1618,21 +1629,21 @@ export default class R2Parser extends antlr4.Parser {
 	        case R2Parser.T__5:
 	            localctx = new SwordWorldRollModifierContext(this, localctx);
 	            this.enterOuterAlt(localctx, 4);
-	            this.state = 268;
+	            this.state = 271;
 	            this.match(R2Parser.T__5);
-	            this.state = 273;
+	            this.state = 276;
 	            this._errHandler.sync(this);
 	            _la = this._input.LA(1);
 	            if(_la===R2Parser.T__19 || _la===R2Parser.T__20 || ((((_la - 58)) & ~0x1f) == 0 && ((1 << (_la - 58)) & ((1 << (R2Parser.T__57 - 58)) | (1 << (R2Parser.INT - 58)) | (1 << (R2Parser.VAR - 58)))) !== 0)) {
-	                this.state = 270;
+	                this.state = 273;
 	                this._errHandler.sync(this);
 	                _la = this._input.LA(1);
 	                if(((((_la - 58)) & ~0x1f) == 0 && ((1 << (_la - 58)) & ((1 << (R2Parser.T__57 - 58)) | (1 << (R2Parser.INT - 58)) | (1 << (R2Parser.VAR - 58)))) !== 0)) {
-	                    this.state = 269;
+	                    this.state = 272;
 	                    localctx.td = this.term();
 	                }
 
-	                this.state = 272;
+	                this.state = 275;
 	                localctx.dop = this._input.LT(1);
 	                _la = this._input.LA(1);
 	                if(!(_la===R2Parser.T__19 || _la===R2Parser.T__20)) {
@@ -1644,11 +1655,11 @@ export default class R2Parser extends antlr4.Parser {
 	                }
 	            }
 
-	            this.state = 277;
+	            this.state = 280;
 	            this._errHandler.sync(this);
 	            _la = this._input.LA(1);
 	            if(_la===R2Parser.T__17 || _la===R2Parser.T__18) {
-	                this.state = 275;
+	                this.state = 278;
 	                localctx.mop = this._input.LT(1);
 	                _la = this._input.LA(1);
 	                if(!(_la===R2Parser.T__17 || _la===R2Parser.T__18)) {
@@ -1658,11 +1669,11 @@ export default class R2Parser extends antlr4.Parser {
 	                	this._errHandler.reportMatch(this);
 	                    this.consume();
 	                }
-	                this.state = 276;
+	                this.state = 279;
 	                localctx.tm = this.term();
 	            }
 
-	            this.state = 279;
+	            this.state = 282;
 	            this.match(R2Parser.T__6);
 	            break;
 	        default:
@@ -1689,29 +1700,29 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 282;
+	        this.state = 285;
 	        localctx.riskDice = this.anRiskDice();
-	        this.state = 284;
-	        this._errHandler.sync(this);
-	        _la = this._input.LA(1);
-	        if(((((_la - 58)) & ~0x1f) == 0 && ((1 << (_la - 58)) & ((1 << (R2Parser.T__57 - 58)) | (1 << (R2Parser.INT - 58)) | (1 << (R2Parser.VAR - 58)))) !== 0)) {
-	            this.state = 283;
-	            localctx.normalDice = this.anNormalDice();
-	        }
-
 	        this.state = 287;
 	        this._errHandler.sync(this);
 	        _la = this._input.LA(1);
-	        if(_la===R2Parser.T__17 || _la===R2Parser.T__18 || _la===R2Parser.T__54) {
+	        if(((((_la - 58)) & ~0x1f) == 0 && ((1 << (_la - 58)) & ((1 << (R2Parser.T__57 - 58)) | (1 << (R2Parser.INT - 58)) | (1 << (R2Parser.VAR - 58)))) !== 0)) {
 	            this.state = 286;
-	            localctx.riskReduction = this.anRiskReduction();
+	            localctx.normalDice = this.anNormalDice();
 	        }
 
 	        this.state = 290;
 	        this._errHandler.sync(this);
 	        _la = this._input.LA(1);
-	        if(_la===R2Parser.T__19 || _la===R2Parser.T__55 || _la===R2Parser.T__56) {
+	        if(_la===R2Parser.T__17 || _la===R2Parser.T__18 || _la===R2Parser.T__54) {
 	            this.state = 289;
+	            localctx.riskReduction = this.anRiskReduction();
+	        }
+
+	        this.state = 293;
+	        this._errHandler.sync(this);
+	        _la = this._input.LA(1);
+	        if(_la===R2Parser.T__19 || _la===R2Parser.T__55 || _la===R2Parser.T__56) {
+	            this.state = 292;
 	            localctx.difficulty = this.anDifficulty();
 	        }
 
@@ -1736,9 +1747,9 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 292;
+	        this.state = 295;
 	        this.term();
-	        this.state = 293;
+	        this.state = 296;
 	        _la = this._input.LA(1);
 	        if(!(_la===R2Parser.T__3 || _la===R2Parser.T__4)) {
 	        this._errHandler.recoverInline(this);
@@ -1767,9 +1778,9 @@ export default class R2Parser extends antlr4.Parser {
 	    this.enterRule(localctx, 38, R2Parser.RULE_anRiskDice);
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 295;
+	        this.state = 298;
 	        this.term();
-	        this.state = 296;
+	        this.state = 299;
 	        this.match(R2Parser.T__36);
 	    } catch (re) {
 	    	if(re instanceof antlr4.error.RecognitionException) {
@@ -1791,9 +1802,9 @@ export default class R2Parser extends antlr4.Parser {
 	    this.enterRule(localctx, 40, R2Parser.RULE_anNormalDice);
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 298;
+	        this.state = 301;
 	        this.term();
-	        this.state = 299;
+	        this.state = 302;
 	        this.match(R2Parser.T__19);
 	    } catch (re) {
 	    	if(re instanceof antlr4.error.RecognitionException) {
@@ -1816,11 +1827,11 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 302;
+	        this.state = 305;
 	        this._errHandler.sync(this);
 	        _la = this._input.LA(1);
 	        if(_la===R2Parser.T__17 || _la===R2Parser.T__18) {
-	            this.state = 301;
+	            this.state = 304;
 	            _la = this._input.LA(1);
 	            if(!(_la===R2Parser.T__17 || _la===R2Parser.T__18)) {
 	            this._errHandler.recoverInline(this);
@@ -1831,9 +1842,9 @@ export default class R2Parser extends antlr4.Parser {
 	            }
 	        }
 
-	        this.state = 304;
+	        this.state = 307;
 	        this.match(R2Parser.T__54);
-	        this.state = 305;
+	        this.state = 308;
 	        this.term();
 	    } catch (re) {
 	    	if(re instanceof antlr4.error.RecognitionException) {
@@ -1856,7 +1867,7 @@ export default class R2Parser extends antlr4.Parser {
 	    var _la = 0; // Token type
 	    try {
 	        this.enterOuterAlt(localctx, 1);
-	        this.state = 307;
+	        this.state = 310;
 	        _la = this._input.LA(1);
 	        if(!(_la===R2Parser.T__19 || _la===R2Parser.T__55 || _la===R2Parser.T__56)) {
 	        this._errHandler.recoverInline(this);
@@ -1885,37 +1896,37 @@ export default class R2Parser extends antlr4.Parser {
 	    this.enterRule(localctx, 46, R2Parser.RULE_term);
 	    var _la = 0; // Token type
 	    try {
-	        this.state = 318;
+	        this.state = 321;
 	        this._errHandler.sync(this);
 	        switch(this._input.LA(1)) {
 	        case R2Parser.INT:
 	            localctx = new IntTermContext(this, localctx);
 	            this.enterOuterAlt(localctx, 1);
-	            this.state = 309;
+	            this.state = 312;
 	            localctx.i = this.match(R2Parser.INT);
 	            break;
 	        case R2Parser.VAR:
 	            localctx = new VarTermContext(this, localctx);
 	            this.enterOuterAlt(localctx, 2);
-	            this.state = 310;
+	            this.state = 313;
 	            localctx.v = this.match(R2Parser.VAR);
 	            break;
 	        case R2Parser.T__57:
 	            localctx = new ExprTermContext(this, localctx);
 	            this.enterOuterAlt(localctx, 3);
-	            this.state = 311;
+	            this.state = 314;
 	            this.match(R2Parser.T__57);
-	            this.state = 313;
+	            this.state = 316;
 	            this._errHandler.sync(this);
 	            _la = this._input.LA(1);
 	            if(_la===R2Parser.STRING) {
-	                this.state = 312;
+	                this.state = 315;
 	                localctx.comment = this.match(R2Parser.STRING);
 	            }
 
-	            this.state = 315;
+	            this.state = 318;
 	            localctx.e = this.expression(0);
-	            this.state = 316;
+	            this.state = 319;
 	            this.match(R2Parser.T__58);
 	            break;
 	        default:
@@ -3119,6 +3130,7 @@ class GenericRollContext extends antlr4.ParserRuleContext {
         this.t1 = null; // TermContext
         this.t2 = null; // DieFacetsTermContext
         this.excl = null; // Token
+        this.et = null; // TermContext
     }
 
 	dieFacetsTerm() {
@@ -3133,8 +3145,15 @@ class GenericRollContext extends antlr4.ParserRuleContext {
 	    return this.getTypedRuleContext(HitsStepContext,0);
 	};
 
-	term() {
-	    return this.getTypedRuleContext(TermContext,0);
+	term = function(i) {
+	    if(i===undefined) {
+	        i = null;
+	    }
+	    if(i===null) {
+	        return this.getTypedRuleContexts(TermContext);
+	    } else {
+	        return this.getTypedRuleContext(TermContext,i);
+	    }
 	};
 
 	enterRule(listener) {

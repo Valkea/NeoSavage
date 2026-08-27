@@ -16,14 +16,17 @@ export function rollDie(sides) {
  * Returns a nested structure where each explosion creates a nextRoll
  * @param {number} sides - Number of sides on the die
  * @param {number} maxAces - Maximum number of times to ace (default 100)
+ * @param {number} explodeOn - Minimum face value that triggers an explosion
+ *                             (default: sides, i.e. explode only on the max face).
+ *                             A face explodes when its value is >= explodeOn.
  * @returns {object} - Nested die structure {value, exploded, nextRoll, total}
  */
-export function rollAcingDie(sides, maxAces = 100) {
+export function rollAcingDie(sides, maxAces = 100, explodeOn = sides) {
   const firstRoll = rollDie(sides);
 
   // Build nested structure recursively
   function buildNestedRoll(currentRoll, acesLeft) {
-    const exploded = currentRoll === sides && acesLeft > 0;
+    const exploded = currentRoll >= explodeOn && acesLeft > 0;
 
     const die = {
       value: currentRoll,

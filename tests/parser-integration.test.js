@@ -112,6 +112,63 @@ describe('Explosion/Acing Parsing', () => {
 });
 
 // ============================================================================
+// Test Suite: Explode Threshold (!N) Parsing
+// ============================================================================
+
+describe('Explode Threshold Parsing', () => {
+  test('should parse explode threshold value', () => {
+    const result = evaluateExpression('d6!5');
+    assertRollResult(result, 'generic');
+    assert.equal(result.dice.length, 1, 'Should have 1 die');
+  });
+
+  test('should parse threshold at lower boundary', () => {
+    const result = evaluateExpression('4d6!2');
+    assertRollResult(result, 'generic');
+    assert.equal(result.dice.length, 4, 'Should have 4 dice');
+  });
+
+  test('should parse threshold at upper boundary', () => {
+    const result = evaluateExpression('4d6!6');
+    assertRollResult(result, 'generic');
+    assert.equal(result.dice.length, 4, 'Should have 4 dice');
+  });
+
+  test('should parse invalid low threshold (falls back)', () => {
+    const result = evaluateExpression('4d6!1');
+    assertRollResult(result, 'generic');
+    assert.equal(result.dice.length, 4, 'Should have 4 dice');
+  });
+
+  test('should parse invalid high threshold (falls back)', () => {
+    const result = evaluateExpression('4d6!7');
+    assertRollResult(result, 'generic');
+    assert.equal(result.dice.length, 4, 'Should have 4 dice');
+  });
+
+  test('should parse threshold followed by additive modifier', () => {
+    const result = evaluateExpression('d6!5+2');
+    assertRollResult(result, 'generic');
+    assert.equal(result.modifier, 2, 'Modifier should be 2');
+  });
+
+  test('should parse threshold combined with keep suffix', () => {
+    const result = evaluateExpression('4d6!5k3');
+    assertRollResult(result, 'generic');
+    assert.equal(result.dice.length, 4, 'Should have 4 dice');
+    assert.equal(result.droppedDice.length, 1, 'Should drop 1 die');
+    assert.equal(result.keepOperation, 'highest', 'Should be keep highest');
+  });
+
+  test('should parse threshold combined with hits flag', () => {
+    const result = evaluateExpression('4d6!5h4');
+    assertRollResult(result, 'generic');
+    assert.equal(result.dice.length, 4, 'Should have 4 dice');
+    assert(result.hits !== undefined, 'Should have hits annotation');
+  });
+});
+
+// ============================================================================
 // Test Suite: Keep/Drop Parsing
 // ============================================================================
 

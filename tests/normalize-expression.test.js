@@ -42,11 +42,11 @@ function normalizeExpression(expression) {
   }
 
   // For generic rolls (d notation)
-  // Extract: base roll, explosion (!), keep (k/kl/adv/dis), target/raise, modifiers
-  const genericMatch = rollExpression.match(/^(\d*[dD]\d+%?)(!)?(.*)$/);
+  // Extract: base roll, explosion (! with optional threshold), keep (k/kl/adv/dis), target/raise, modifiers
+  const genericMatch = rollExpression.match(/^(\d*[dD]\d+%?)(!\d*)?(.*)$/);
   if (genericMatch) {
     const baseRoll = genericMatch[1]; // e.g., "3d6"
-    const explosion = genericMatch[2] || ''; // "!" or ""
+    const explosion = genericMatch[2] || ''; // "!", "!8", or ""
     const rest = genericMatch[3]; // everything after explosion
 
     // Extract modifier types (keep can have optional number: k, k2, kl, kl3, adv, dis)
@@ -157,6 +157,24 @@ describe('Explosion/Acing Modifiers (!)', () => {
     assert.equal(normalizeExpression('5d20!+3k2'), '5d20!k2+3');
     assert.equal(normalizeExpression('4d6!+5kl2'), '4d6!kl2+5');
     assert.equal(normalizeExpression('3d8!-2adv'), '3d8!adv-2');
+  });
+
+  test('should preserve explosion threshold value (!N)', () => {
+    assert.equal(normalizeExpression('d6!5'), 'd6!5');
+    assert.equal(normalizeExpression('9d10!8'), '9d10!8');
+    assert.equal(normalizeExpression('4d6!2'), '4d6!2');
+  });
+
+  test('should preserve threshold with hits flag', () => {
+    // Regression: the !N threshold value must not be dropped before h<N>
+    assert.equal(normalizeExpression('9d10!8h7'), '9d10!8h7');
+    assert.equal(normalizeExpression('5d6!5h4'), '5d6!5h4');
+  });
+
+  test('should preserve threshold with keep and modifier', () => {
+    assert.equal(normalizeExpression('4d6!5k3'), '4d6!5k3');
+    assert.equal(normalizeExpression('d6!5+2'), 'd6!5+2');
+    assert.equal(normalizeExpression('5d20!8+3k2'), '5d20!8k2+3');
   });
 });
 

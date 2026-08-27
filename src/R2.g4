@@ -51,7 +51,7 @@ expression
 // ================================================
 
 genericRoll
-    :   (t1=term)? ('d'|'D') (t2=dieFacetsTerm) (excl='!')? genericRollSuffix? hitsStep?
+    :   (t1=term)? ('d'|'D') (t2=dieFacetsTerm) (excl='!' (et=term)?)? genericRollSuffix? hitsStep?
     ;
 
 dieFacetsTerm: term | '%';

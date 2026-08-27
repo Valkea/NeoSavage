@@ -441,12 +441,23 @@ class R2EvaluatorVisitor extends R2Visitor {
     const sides = sidesText === '%' ? 100 : parseInt(sidesText);
     const acing = rollCtx.excl !== null;
 
+    // Optional explode threshold (XdY!N): explode on every face >= N.
+    // Validated 2 <= N <= sides; invalid values silently fall back to the
+    // default max-face explosion (explodeOn = sides).
+    let explodeOn = sides;
+    if (acing && rollCtx.et) {
+      const threshold = parseInt(rollCtx.et.getText());
+      if (Number.isInteger(threshold) && threshold >= 2 && threshold <= sides) {
+        explodeOn = threshold;
+      }
+    }
+
     const dice = [];
 
     // Roll the dice with nested structure
     for (let i = 0; i < count; i++) {
       if (acing) {
-        const die = rollAcingDie(sides);
+        const die = rollAcingDie(sides, 100, explodeOn);
         dice.push(die);
       } else {
         const value = rollDie(sides);

@@ -107,28 +107,34 @@ function formatGenericRoll(result) {
 
   const diceDisplay = diceStrings.join(', ');
 
-  let output = `**${result.value}** ← **[** ${diceDisplay} **]**`;
-  output += formatDroppedDice(result.droppedDice);
-  output += formatModifier(result.modifier);
-  output += formatHitsLine(result.hits);
+  const diceBlock = `**[** ${diceDisplay} **]**` + formatDroppedDice(result.droppedDice);
 
-  return output;
+  // When the hits flag is active, the hit count replaces the total: the sum is
+  // irrelevant for success-counting pools, so we show the dice breakdown first
+  // and the hits line after.
+  if (result.hits) {
+    return `${diceBlock}\n${formatHitsLine(result.hits, false)}`;
+  }
+
+  return `${diceBlock}\n**${result.value}**${formatModifier(result.modifier)}`;
 }
 
 /**
  * Format the per-die hits line (h<N> flag) shared by all mode formatters.
  * Mirrors the Savage Worlds success styling: ✅ with a star per hit, or 💀 on zero.
  * @param {Object|null} hits - Hit data { target, count } or null/undefined when inactive
- * @returns {string} Formatted hits line (leading newline) or empty string
+ * @param {boolean} leadingNewline - Prefix with a newline (true) or render inline (false)
+ * @returns {string} Formatted hits line or empty string
  */
-function formatHitsLine(hits) {
+function formatHitsLine(hits, leadingNewline = true) {
   if (!hits) return '';
+  const prefix = leadingNewline ? '\n' : '';
   const label = hits.count === 1 ? 'hit' : 'hits';
   if (hits.count > 0) {
     const stars = '⭐'.repeat(hits.count);
-    return `\n✅ ${hits.count} ${label} ${stars} ( 🎯 ${hits.target} )`;
+    return `${prefix}**${hits.count} ${label}** ${stars} ( 🎯 ${hits.target} )`;
   }
-  return `\n❌ No hit ( 🎯 ${hits.target} )`;
+  return `${prefix}❌ No hit ( 🎯 ${hits.target} )`;
 }
 
 /**
@@ -237,7 +243,7 @@ export function createWildDieEmbed(expression, result, targetNumber = null, rais
   // Show calculation if there's a modifier
   if (result.modifier && result.modifier !== 0) {
     const baseTotal = result.usedDie === 'trait' ? result.traitDie.total : result.wildDie.total;
-    finalResultText = `**${result.value}** ← **[** ${baseTotal} **]**${formatModifier(result.modifier)}`;
+    finalResultText = `**${result.value}**\n**[** ${baseTotal} **]**${formatModifier(result.modifier)}`;
   }
 
   finalResultText += ` • used ${result.usedDie} die`;
@@ -306,20 +312,24 @@ function createR2ResultEmbed(expression, result) {
       } else {
         return `**${roll.value}**`;
       }
-    }).join('\n');
+    }).join('\n\u200B\n');
 
-    embed.addFields(
-      {
-        name: '__Rolls__',
-        value: rollsValue,
-        inline: false
-      },
-      {
+    embed.addFields({
+      name: '__Rolls__',
+      value: rollsValue,
+      inline: false
+    });
+
+    // When the hits flag is active, the summed total is meaningless for a
+    // success-counting pool, so omit the Total field (mirrors single rolls).
+    const hitsActive = result.rolls.some(roll => roll.hits);
+    if (!hitsActive) {
+      embed.addFields({
         name: '__Total__',
         value: `**${result.value}**`,
         inline: false
-      }
-    );
+      });
+    }
   } else if (result.rollType === 'generic') {
     // Single generic roll
     embed.addFields({
@@ -545,7 +555,7 @@ export function createCombinedRollEmbed(results, overallTotal) {
             return formatGenericRoll(roll);
           }
           return `**${roll.value}**`;
-        }).join('\n');
+    }).join('\n\u200B\n');
         fieldValue = `${rollsFormatted}\n**Total: ${rollResult.total}**`;
       } else {
         // Fallback for simple values

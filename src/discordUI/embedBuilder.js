@@ -107,16 +107,19 @@ function formatGenericRoll(result) {
 
   const diceDisplay = diceStrings.join(', ');
 
-  const diceBlock = `**[** ${diceDisplay} **]**` + formatDroppedDice(result.droppedDice);
+  const keptBlock = `**[** ${diceDisplay} **]**`;
+  const droppedBlock = formatDroppedDice(result.droppedDice);
 
   // When the hits flag is active, the hit count replaces the total: the sum is
   // irrelevant for success-counting pools, so we show the dice breakdown first
   // and the hits line after.
   if (result.hits) {
-    return `${diceBlock}\n${formatHitsLine(result.hits, false)}`;
+    return `${keptBlock}${droppedBlock}\n${formatHitsLine(result.hits, false)}`;
   }
 
-  return `${diceBlock}\n**${result.value}**${formatModifier(result.modifier)}`;
+  // The modifier sits next to the kept dice it is added to, so the total below
+  // reads as the final result (already including the modifier).
+  return `${keptBlock}${formatModifier(result.modifier)}${droppedBlock}\n**${result.value}**`;
 }
 
 /**

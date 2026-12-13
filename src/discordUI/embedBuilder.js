@@ -24,46 +24,24 @@ const diceIconsData = JSON.parse(readFileSync(join(__dirname, 'diceIcons.json'),
  * Build icon array ONCE at module load instead of rebuilding on every call
  * Perf: O(1) lookup - array built once at startup
  */
-const allIcons = (() => {
-  const icons = [];
-  for (const entry of diceIconsData.icons) {
-    for (const url of entry.urls) {
-      icons.push({
-        url,
-        author: entry.author,
-        source: entry.source
-      });
-    }
-  }
-  return icons;
-})();
+const allIcons = diceIconsData.icons.flatMap(entry => entry.urls);
 
 /**
  * Get a random dice icon from the pre-built cache
  * Perf: O(1)
- * @returns {Object} { url: string, footer: string }
+ * @returns {Object} { url: string }
  */
 function getRandomDiceIcon() {
-  const randomIcon = allIcons[Math.floor(Math.random() * allIcons.length)];
-  return {
-    url: randomIcon.url,
-    footer: `by ${randomIcon.author} @ ${randomIcon.source}`
-  };
+  return { url: allIcons[Math.floor(Math.random() * allIcons.length)] };
 }
 
 /**
- * Apply dice icon and footer to an embed
+ * Apply a random dice icon thumbnail to an embed
  * @param {EmbedBuilder} embed - The embed to apply icon to
  * @returns {EmbedBuilder} The embed with icon applied
  */
 function applyDiceIcon(embed) {
-  const diceIcon = getRandomDiceIcon();
-  return embed
-    .setThumbnail(diceIcon.url)
-    .setFooter({
-      text: diceIcon.footer,
-      iconURL: diceIcon.url
-    });
+  return embed.setThumbnail(getRandomDiceIcon().url);
 }
 
 //**************************************************

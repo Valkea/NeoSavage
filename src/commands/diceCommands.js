@@ -9,10 +9,9 @@ import { InitiativeTracker } from '../dice/initiativeSystem.js';
 import {
   createWildDieEmbed,
   createErrorEmbed,
-  createCombinedRollEmbed,
-  createAnarchyEmbed
+  createCombinedRollEmbed
 } from '../discordUI/embedBuilder.js';
-import { buildRollReply, buildSavageReply, buildAnarchyReply } from '../discordUI/resultMessage.js';
+import { buildRollReply, buildSavageReply, buildAnarchyReply, buildAnarchyRepeatedReply } from '../discordUI/resultMessage.js';
 
 //**************************************************
 // Helper Functions
@@ -385,9 +384,8 @@ export async function cmd_an(interaction) {
         await sendInteractionResponse(interaction, buildAnarchyReply(results[i], expressions[i]), i === 0);
       }
     } else {
-      // Combined mode: single message with all embeds (no badges)
-      const embeds = results.map((r, index) => createAnarchyEmbed(r, expressions[index]));
-      await interaction.reply({ embeds: embeds });
+      // Combined mode: single message, one badge per roll
+      await interaction.reply(buildAnarchyRepeatedReply(results, cleanExpression));
     }
   } catch (error) {
     const embed = createErrorEmbed(error.message);

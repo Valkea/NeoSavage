@@ -1,17 +1,18 @@
 /**
  * Result messages with a rendered result badge (Discord Components V2)
  *
- * Layout: one container (accent colour = outcome) holding one section:
- * expression + dice breakdown + outcome details, with the result badge as
- * thumbnail (in place of the random dice icon).
+ * Layout: one container (accent colour = outcome) holding one section per
+ * roll: dice breakdown + outcome details, with that roll's result badge as
+ * thumbnail. Repeated rolls (5x3d6+5, /an 3x ...) get one section each, under
+ * a header with the expression.
  *
  * Badge convention:
  *   square = summed total, star = successes / hits
  *   green = target reached, red = missed, blue = no target
  *   yellow triangle = complication, skull = disaster
  *
- * Results without a badge (multi rolls, simple values, ...) fall back to the
- * classic embed so their display is unchanged.
+ * Results without a badge (multi-group rolls, simple values, ...) fall back
+ * to the classic embed so their display is unchanged.
  */
 
 import {
@@ -36,7 +37,10 @@ import {
   FUMBLE_LABELS
 } from './embedBuilder.js';
 
-const BADGE_FILE = 'result.png';
+// Discord allows 10 attachments per message: one badge per roll.
+const MAX_BADGES = 10;
+// Text budget for the rolls, leaving room for the header and footer.
+const MAX_TEXT = 3800;
 const BADGE_SHINE = 'core-aura';
 
 const ACCENT = {
@@ -75,25 +79,24 @@ function anarchyBadge(result) {
 }
 
 //**************************************************
-// Text builders (one string per section)
+// Text builders: each returns the section text for one roll
 //**************************************************
 
-function genericTexts(expression, result) {
+const code = expression => `\`${expression}\``;
+
+function genericText(heading, result) {
   const kept = result.dice
     .filter(die => die.kept !== false)
     .map(die => formatDieChain(die))
     .join(', ');
   const dropped = formatDroppedDice(result.droppedDice);
 
+  // The badge carries the total (or the hit count), so only the dice remain,
+  // plus the hit target when counting hits.
   if (result.hits) {
-    const { count, target } = result.hits;
-    // The badge carries the hit count; only the target is left to show.
-    const details = `🎯 ${target}`;
-    return [`\`${expression}\`\n**[** ${kept} **]**${dropped}`, details];
+    return `${heading}\n**[** ${kept} **]**${dropped}\n🎯 ${result.hits.target}`;
   }
-
-  // The badge carries the total, so there is no details text.
-  return [`\`${expression}\`\n**[** ${kept} **]**${formatModifier(result.modifier)}${dropped}`, ''];
+  return `${heading}\n**[** ${kept} **]**${formatModifier(result.modifier)}${dropped}`;
 }
 
 function savageDieLine(label, die, used) {
@@ -103,18 +106,18 @@ function savageDieLine(label, die, used) {
   return `${name}  ${chain}${exploded}`;
 }
 
-function savageTexts(expression, result, badge) {
+function savageText(heading, result, badge) {
   const traitUsed = result.usedDie === 'trait';
-  const diceBlock = [
-    `\`${expression}\``,
-    savageDieLine('Trait', result.traitDie, traitUsed),
-    savageDieLine('Wild', result.wildDie, !traitUsed)
-  ].join('\n');
-
   const base = traitUsed ? result.traitDie.total : result.wildDie.total;
   // When the badge already shows the total, don't repeat it in the text.
   const total = badge.kind === 'square' ? '' : ` → **${result.value}**`;
-  const lines = [`**[** ${base} **]**${formatModifier(result.modifier)}${total} · ${result.usedDie} die`];
+
+  const lines = [
+    heading,
+    savageDieLine('Trait', result.traitDie, traitUsed),
+    savageDieLine('Wild', result.wildDie, !traitUsed),
+    `**[** ${base} **]**${formatModifier(result.modifier)}${total} · ${result.usedDie} die`
+  ];
 
   if (result.raises) {
     const tn = result.targetNumber ?? 4;
@@ -125,7 +128,12 @@ function savageTexts(expression, result, badge) {
   }
   if (result.hits) lines.push(formatHitsLine(result.hits, false));
 
-  return [diceBlock, lines.join('\n')];
+  return lines.join('\n');
+}
+
+function anarchyTitle(result, expression) {
+  const difficulty = DIFFICULTY_LABELS[result.difficulty] || `${result.difficulty} ${result.threshold}+`;
+  return `**Anarchy Roll** (${difficulty})\n${code(expression)}`;
 }
 
 function anarchyDiceLine(label, dice, threshold, isRisk, successes) {
@@ -133,23 +141,21 @@ function anarchyDiceLine(label, dice, threshold, isRisk, successes) {
   return `${label}  ${faces}  → ${successes}`;
 }
 
-function anarchyTexts(expression, result) {
-  const difficulty = DIFFICULTY_LABELS[result.difficulty] || `${result.difficulty} ${result.threshold}+`;
-  const diceLines = [`**Anarchy Roll** (${difficulty})`, `\`${expression}\``];
+function anarchyText(heading, result) {
+  const lines = [heading];
   if (result.riskDice.length > 0) {
-    diceLines.push(anarchyDiceLine('Risk', result.riskDice, result.threshold, true, result.riskSuccessCount * 2));
+    lines.push(anarchyDiceLine('Risk', result.riskDice, result.threshold, true, result.riskSuccessCount * 2));
   }
   if (result.normalDice.length > 0) {
-    diceLines.push(anarchyDiceLine('Normal', result.normalDice, result.threshold, false, result.normalSuccessCount));
+    lines.push(anarchyDiceLine('Normal', result.normalDice, result.threshold, false, result.normalSuccessCount));
   }
 
-  const details = [];
   if (result.isDisaster) {
-    details.push(`💀 **${FUMBLE_LABELS.disaster}, automatic failure**`);
+    lines.push(`💀 **${FUMBLE_LABELS.disaster}, automatic failure**`);
   } else if (result.fumbleLevel === 'minor' || result.fumbleLevel === 'critical') {
-    details.push(`⚠️ **${FUMBLE_LABELS[result.fumbleLevel]}**`);
+    lines.push(`⚠️ **${FUMBLE_LABELS[result.fumbleLevel]}**`);
   } else if (result.rawFumbleCount > 0) {
-    details.push('Risk Mastered');
+    lines.push('Risk Mastered');
   }
 
   if (result.rawFumbleCount > 0) {
@@ -157,10 +163,25 @@ function anarchyTexts(expression, result) {
     if (result.riskReduction > 0) {
       fumbles += `, RR${result.riskReduction} → ${result.mitigatedFumbleCount} left`;
     }
-    details.push(fumbles);
+    lines.push(fumbles);
   }
 
-  return [diceLines.join('\n'), details.join('\n')];
+  return lines.join('\n');
+}
+
+/**
+ * Badge + text for one /roll result (generic or Savage Worlds).
+ * @returns {{text: string, badge: Object}|null} null when the roll type has no badge
+ */
+function rollEntry(heading, result) {
+  if (result.rollType === 'generic') {
+    return { text: genericText(heading, result), badge: genericBadge(result) };
+  }
+  if (result.rollType === 'savageWild') {
+    const badge = savageBadge(result);
+    return { text: savageText(heading, result, badge), badge };
+  }
+  return null;
 }
 
 //**************************************************
@@ -168,29 +189,45 @@ function anarchyTexts(expression, result) {
 //**************************************************
 
 /**
- * Build a Components V2 payload from section texts and a badge.
+ * Container accent: the shared outcome colour, or blue when rolls disagree.
+ */
+function accentFor(entries) {
+  const tones = new Set(entries.map(entry => entry.badge.tone));
+  return tones.size === 1 ? ACCENT[[...tones][0]] ?? ACCENT.blue : ACCENT.blue;
+}
+
+/**
+ * Build a Components V2 payload: optional header, one section per roll with
+ * its badge as thumbnail, optional footer.
+ * @param {Object} message
+ * @param {string|null} message.header - Text above the rolls
+ * @param {Array<{text: string, badge: Object}>} message.entries - One per roll
+ * @param {string|null} message.footer - Text below the rolls
  * @returns {Object} Payload for interaction.reply / followUp
  */
-function buildBadgeMessage([diceText, detailsText], badge) {
-  const png = renderBadgePng({ ...badge, shine: BADGE_SHINE });
+function buildBadgeMessage({ header = null, entries, footer = null }) {
+  const container = new ContainerBuilder().setAccentColor(accentFor(entries));
+  const files = [];
 
-  // Single section: the badge takes the thumbnail slot the dice icon used to have.
-  const section = new SectionBuilder()
-    .addTextDisplayComponents(new TextDisplayBuilder().setContent(diceText))
-    .setThumbnailAccessory(
-      new ThumbnailBuilder().setURL(`attachment://${BADGE_FILE}`).setDescription(`Result: ${badge.value}`)
+  if (header) container.addTextDisplayComponents(new TextDisplayBuilder().setContent(header));
+
+  entries.forEach(({ text, badge }, index) => {
+    const name = `result-${index + 1}.png`;
+    files.push(new AttachmentBuilder(renderBadgePng({ ...badge, shine: BADGE_SHINE }), { name }));
+    container.addSectionComponents(
+      new SectionBuilder()
+        .addTextDisplayComponents(new TextDisplayBuilder().setContent(text))
+        .setThumbnailAccessory(
+          new ThumbnailBuilder().setURL(`attachment://${name}`).setDescription(`Result: ${badge.value}`)
+        )
     );
-  if (detailsText) {
-    section.addTextDisplayComponents(new TextDisplayBuilder().setContent(detailsText));
-  }
+  });
 
-  const container = new ContainerBuilder()
-    .setAccentColor(ACCENT[badge.tone] ?? ACCENT.blue)
-    .addSectionComponents(section);
+  if (footer) container.addTextDisplayComponents(new TextDisplayBuilder().setContent(footer));
 
   return {
     components: [container],
-    files: [new AttachmentBuilder(png, { name: BADGE_FILE })],
+    files,
     flags: [MessageFlags.IsComponentsV2]
   };
 }
@@ -208,6 +245,26 @@ function withFallback(build, fallback) {
 }
 
 /**
+ * Badge message for repeated rolls (5x3d6+5, 3xs8t4): one section per roll.
+ * @returns {Object|null} null when a roll has no badge or there are too many
+ */
+function buildRepeatedRollsMessage(expression, result) {
+  const { rolls } = result;
+  if (rolls.length > MAX_BADGES) return null;
+
+  const entries = rolls.map((roll, index) => rollEntry(`**#${index + 1}**`, roll));
+  if (entries.some(entry => entry === null)) return null;
+  // Components V2 messages cap the text of all their components at 4000 characters.
+  if (entries.reduce((sum, entry) => sum + entry.text.length, 0) > MAX_TEXT) return null;
+
+  // Summing makes sense for totals only, not for success / hit counts.
+  const allTotals = entries.every(entry => entry.badge.kind === 'square');
+  const footer = allTotals ? `-# Total of all rolls: **${result.value}**` : null;
+
+  return buildBadgeMessage({ header: code(expression), entries, footer });
+}
+
+/**
  * Reply payload for one /roll result (single roll or one split group).
  * @param {Object} rollResult - { expression, result, error, isWildDie }
  * @returns {Object} Payload for interaction.reply / followUp
@@ -217,16 +274,17 @@ export function buildRollReply(rollResult) {
 
   const result = rollResult.result;
   const embed = () => createEmbedForResult(rollResult);
+  if (rollResult.isWildDie) return { embeds: [embed()] };
 
-  if (!rollResult.isWildDie && result.rollType === 'generic') {
-    const badge = genericBadge(result);
-    return withFallback(() => buildBadgeMessage(genericTexts(rollResult.expression, result), badge), embed);
-  }
-  if (!rollResult.isWildDie && result.rollType === 'savageWild') {
-    return buildSavageReply(rollResult.expression, result, embed);
+  if (result.rollType === 'multiple' && Array.isArray(result.rolls)) {
+    // null (no badge possible) keeps the classic embed
+    return withFallback(() => buildRepeatedRollsMessage(rollResult.expression, result), embed) ?? { embeds: [embed()] };
   }
 
-  // Multi rolls, simple values, other systems: keep the classic embed
+  const entry = rollEntry(code(rollResult.expression), result);
+  if (entry) return withFallback(() => buildBadgeMessage({ entries: [entry] }), embed);
+
+  // Simple values, other systems: keep the classic embed
   return { embeds: [embed()] };
 }
 
@@ -238,7 +296,10 @@ export function buildRollReply(rollResult) {
  */
 export function buildSavageReply(expression, result, fallbackEmbed) {
   const badge = savageBadge(result);
-  return withFallback(() => buildBadgeMessage(savageTexts(expression, result, badge), badge), fallbackEmbed);
+  return withFallback(
+    () => buildBadgeMessage({ entries: [{ text: savageText(code(expression), result, badge), badge }] }),
+    fallbackEmbed
+  );
 }
 
 /**
@@ -248,7 +309,29 @@ export function buildSavageReply(expression, result, fallbackEmbed) {
  */
 export function buildAnarchyReply(result, expression) {
   return withFallback(
-    () => buildBadgeMessage(anarchyTexts(expression, result), anarchyBadge(result)),
+    () => buildBadgeMessage({ entries: [{ text: anarchyText(anarchyTitle(result, expression), result), badge: anarchyBadge(result) }] }),
     () => createAnarchyEmbed(result, expression)
   );
+}
+
+/**
+ * Reply payload for repeated Anarchy rolls (/an 3x ...): one section per roll.
+ * @param {Array<Object>} results - AnarchyRollResult per roll (at most 10)
+ * @param {string} expression - Expression shown to the user
+ * @returns {Object} Payload; falls back to one embed per roll if rendering fails
+ */
+export function buildAnarchyRepeatedReply(results, expression) {
+  try {
+    const entries = results.map((result, index) => ({
+      text: anarchyText(`**#${index + 1}**`, result),
+      badge: anarchyBadge(result)
+    }));
+    return buildBadgeMessage({ header: anarchyTitle(results[0], expression), entries });
+  } catch (error) {
+    console.error('Badge message failed, using embeds:', error);
+    return {
+      embeds: results.map((result, index) =>
+        createAnarchyEmbed(result, `${expression} (#${index + 1}/${results.length})`))
+    };
+  }
 }

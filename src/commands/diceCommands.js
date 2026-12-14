@@ -10,9 +10,9 @@ import {
   createWildDieEmbed,
   createErrorEmbed,
   createCombinedRollEmbed,
-  createEmbedForResult,
   createAnarchyEmbed
 } from '../discordUI/embedBuilder.js';
+import { buildRollReply, buildSavageReply, buildAnarchyReply } from '../discordUI/resultMessage.js';
 
 //**************************************************
 // Helper Functions
@@ -222,11 +222,11 @@ function evaluateRoll(expression) {
 /**
  * Send interaction response (reply or followUp based on isFirst)
  */
-async function sendInteractionResponse(interaction, embed, isFirst) {
+async function sendInteractionResponse(interaction, payload, isFirst) {
   if (isFirst) {
-    await interaction.reply({ embeds: [embed] });
+    await interaction.reply(payload);
   } else {
-    await interaction.followUp({ embeds: [embed] });
+    await interaction.followUp(payload);
   }
 }
 
@@ -242,8 +242,7 @@ async function rollExpressionRouter(interaction, groups, splitMode) {
 
   // Single result - use specific embed type
   if (results.length === 1) {
-    const embed = createEmbedForResult(results[0]);
-    await interaction.reply({ embeds: [embed] });
+    await interaction.reply(buildRollReply(results[0]));
 
   // Multiple results - use combined embed with total
   } else if (!splitMode) {
@@ -254,8 +253,7 @@ async function rollExpressionRouter(interaction, groups, splitMode) {
   // Send separate messages for each result
   } else {
     for (let i = 0; i < results.length; i++) {
-      const embed = createEmbedForResult(results[i]);
-      await sendInteractionResponse(interaction, embed, i === 0);
+      await sendInteractionResponse(interaction, buildRollReply(results[i]), i === 0);
 
       // Add small delay between messages to ensure ordering
       if (i < results.length - 1) {
@@ -303,9 +301,23 @@ export async function cmd_wild(interaction) {
     result.raises = calculateRaises(result.total, targetNumber, raiseInterval);
 
     const expression = `d${traitDie}${modifier !== 0 ? (modifier > 0 ? '+' : '') + modifier : ''}`;
-    const embed = createWildDieEmbed(expression, result, targetNumber, raiseInterval);
 
-    await interaction.reply({ embeds: [embed] });
+    // Same shape as the parser's SavageWildRollResult, so /wild and /roll sN render alike
+    const savageResult = {
+      rollType: 'savageWild',
+      value: result.total,
+      traitDie: result.traitRoll,
+      wildDie: result.wildRoll,
+      usedDie: result.usedDie,
+      modifier,
+      targetNumber,
+      raiseInterval,
+      raises: result.raises
+    };
+    const payload = buildSavageReply(expression, savageResult,
+      () => createWildDieEmbed(expression, savageResult, targetNumber, raiseInterval));
+
+    await interaction.reply(payload);
   } catch (error) {
     const embed = createErrorEmbed(error.message);
     await interaction.reply({ embeds: [embed], flags: [MessageFlags.Ephemeral] });
@@ -357,25 +369,24 @@ export async function cmd_an(interaction) {
       throw new Error('Maximum 10 rolls per command. Use a smaller multiplier (e.g., 5x).');
     }
     
-    // Create embeds
-    const embeds = results.map((r, index) => {
-      // Create expression string with iteration info
-      const iterationInfo = results.length > 1 
+    // Expression strings with iteration info
+    const expressions = results.map((r, index) => {
+      const iterationInfo = results.length > 1
         ? ` (#${index + 1}/${results.length})`
         : '';
-      return createAnarchyEmbed(r, cleanExpression + iterationInfo);
+      return cleanExpression + iterationInfo;
     });
     
     // Send based on split flag
-    if (hasSplitFlag) {
-      // Split mode: separate messages
-      await interaction.reply({ embeds: [embeds[0]] });
-      for (let i = 1; i < embeds.length; i++) {
-        await new Promise(resolve => setTimeout(resolve, 100));
-        await interaction.followUp({ embeds: [embeds[i]] });
+    if (results.length === 1 || hasSplitFlag) {
+      // One roll per message: each gets its result badge
+      for (let i = 0; i < results.length; i++) {
+        if (i > 0) await new Promise(resolve => setTimeout(resolve, 100));
+        await sendInteractionResponse(interaction, buildAnarchyReply(results[i], expressions[i]), i === 0);
       }
     } else {
-      // Combined mode: single message with all embeds
+      // Combined mode: single message with all embeds (no badges)
+      const embeds = results.map((r, index) => createAnarchyEmbed(r, expressions[index]));
       await interaction.reply({ embeds: embeds });
     }
   } catch (error) {

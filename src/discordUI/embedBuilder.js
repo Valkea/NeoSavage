@@ -31,7 +31,7 @@ const allIcons = diceIconsData.icons.flatMap(entry => entry.urls);
  * Perf: O(1)
  * @returns {Object} { url: string }
  */
-function getRandomDiceIcon() {
+export function getRandomDiceIcon() {
   return { url: allIcons[Math.floor(Math.random() * allIcons.length)] };
 }
 
@@ -54,7 +54,7 @@ function applyDiceIcon(embed) {
  * @param {Object} die - Die object {value, exploded, nextRoll, total}
  * @returns {string} Formatted die chain (e.g., "6💥, 6💥, 3" or "5")
  */
-function formatDieChain(die) {
+export function formatDieChain(die) {
   if (!die) return '';
 
   const chain = [];
@@ -107,7 +107,7 @@ function formatGenericRoll(result) {
  * @param {boolean} leadingNewline - Prefix with a newline (true) or render inline (false)
  * @returns {string} Formatted hits line or empty string
  */
-function formatHitsLine(hits, leadingNewline = true) {
+export function formatHitsLine(hits, leadingNewline = true) {
   if (!hits) return '';
   const prefix = leadingNewline ? '\n' : '';
   const label = hits.count === 1 ? 'hit' : 'hits';
@@ -123,7 +123,7 @@ function formatHitsLine(hits, leadingNewline = true) {
  * @param {number|null} modifier - Modifier value
  * @returns {string} Formatted modifier string or empty string
  */
-function formatModifier(modifier) {
+export function formatModifier(modifier) {
   if (modifier === null || modifier === 0) return '';
   const sign = modifier > 0 ? '+' : '';
   return ` ${sign}${modifier}`;
@@ -134,7 +134,7 @@ function formatModifier(modifier) {
  * @param {Array} droppedDice - Array of dropped dice objects
  * @returns {string} Formatted dropped dice string or empty string
  */
-function formatDroppedDice(droppedDice) {
+export function formatDroppedDice(droppedDice) {
   if (!droppedDice || droppedDice.length === 0) return '';
   const droppedValues = droppedDice.map(die => die.total).join(', ');
   return ` ~~*( ${droppedValues} )*~~`;
@@ -352,7 +352,7 @@ const ANARCHY_COLOR_ZERO = 0x3498DB;      // Blue
 /**
  * Difficulty display labels
  */
-const DIFFICULTY_LABELS = {
+export const DIFFICULTY_LABELS = {
   advantage: 'Advantage 4+',
   normal: 'Normal 5+',
   disadvantage: 'Disadvantage 6+'
@@ -361,7 +361,7 @@ const DIFFICULTY_LABELS = {
 /**
  * Fumble level display labels
  */
-const FUMBLE_LABELS = {
+export const FUMBLE_LABELS = {
   none: '',
   minor: 'Complication (minor)',
   critical: 'Complication (critical)',
@@ -375,7 +375,7 @@ const FUMBLE_LABELS = {
  * @param {boolean} isRisk - Whether this is a risk die
  * @returns {string} Formatted die string
  */
-function formatAnarchyDie(value, threshold, isRisk) {
+export function formatAnarchyDie(value, threshold, isRisk) {
   if (isRisk && value === 1) {
     return `~~**1**~~`;  // Strikethrough bold for fumble 1s
   }

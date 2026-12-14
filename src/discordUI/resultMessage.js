@@ -1,9 +1,9 @@
 /**
  * Result messages with a rendered result badge (Discord Components V2)
  *
- * Layout: one container (accent colour = outcome) with two sections:
- *   1. expression + dice breakdown, with the random dice icon as thumbnail
- *   2. outcome details, with the result badge as thumbnail
+ * Layout: one container (accent colour = outcome) holding one section:
+ * expression + dice breakdown + outcome details, with the result badge as
+ * thumbnail (in place of the random dice icon).
  *
  * Badge convention:
  *   square = summed total, star = successes / hits
@@ -33,8 +33,7 @@ import {
   formatDroppedDice,
   formatHitsLine,
   formatModifier,
-  FUMBLE_LABELS,
-  getRandomDiceIcon
+  FUMBLE_LABELS
 } from './embedBuilder.js';
 
 const BADGE_FILE = 'result.png';
@@ -88,11 +87,13 @@ function genericTexts(expression, result) {
 
   if (result.hits) {
     const { count, target } = result.hits;
-    const details = count > 0 ? `**Hits** ( 🎯 ${target} )` : `❌ No hit ( 🎯 ${target} )`;
+    // The badge carries the hit count; only the target is left to show.
+    const details = `🎯 ${target}`;
     return [`\`${expression}\`\n**[** ${kept} **]**${dropped}`, details];
   }
 
-  return [`\`${expression}\`\n**[** ${kept} **]**${formatModifier(result.modifier)}${dropped}`, 'Total'];
+  // The badge carries the total, so there is no details text.
+  return [`\`${expression}\`\n**[** ${kept} **]**${formatModifier(result.modifier)}${dropped}`, ''];
 }
 
 function savageDieLine(label, die, used) {
@@ -149,8 +150,6 @@ function anarchyTexts(expression, result) {
     details.push(`⚠️ **${FUMBLE_LABELS[result.fumbleLevel]}**`);
   } else if (result.rawFumbleCount > 0) {
     details.push('Risk Mastered');
-  } else {
-    details.push(result.successes > 0 ? 'Successes' : 'No success');
   }
 
   if (result.rawFumbleCount > 0) {
@@ -175,19 +174,19 @@ function anarchyTexts(expression, result) {
 function buildBadgeMessage([diceText, detailsText], badge) {
   const png = renderBadgePng({ ...badge, shine: BADGE_SHINE });
 
-  const diceSection = new SectionBuilder()
+  // Single section: the badge takes the thumbnail slot the dice icon used to have.
+  const section = new SectionBuilder()
     .addTextDisplayComponents(new TextDisplayBuilder().setContent(diceText))
-    .setThumbnailAccessory(new ThumbnailBuilder().setURL(getRandomDiceIcon().url));
-
-  const resultSection = new SectionBuilder()
-    .addTextDisplayComponents(new TextDisplayBuilder().setContent(detailsText))
     .setThumbnailAccessory(
       new ThumbnailBuilder().setURL(`attachment://${BADGE_FILE}`).setDescription(`Result: ${badge.value}`)
     );
+  if (detailsText) {
+    section.addTextDisplayComponents(new TextDisplayBuilder().setContent(detailsText));
+  }
 
   const container = new ContainerBuilder()
     .setAccentColor(ACCENT[badge.tone] ?? ACCENT.blue)
-    .addSectionComponents(diceSection, resultSection);
+    .addSectionComponents(section);
 
   return {
     components: [container],
